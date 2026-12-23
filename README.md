@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Type: Zero-Code Skill](https://img.shields.io/badge/Type-Zero--Code%20Skill-green.svg)](skills/enhance/SKILL.md)
-[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20DeepSeek%20%7C%20More-orange.svg)](#supported-models--domains)
+[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20More-orange.svg)](#supported-models--host-detection)
 [![Token Overhead: Ultra-Low](https://img.shields.io/badge/Token%20Overhead-Ultra--Low-purple.svg)](#token-optimization)
 
 A high-craft, zero-code AI skill that upgrades rough prompts into model-native specifications right inside your active chat—lifting even free, `mini`, or local `8B` models to frontier-grade output.
@@ -17,12 +17,13 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 ### 1. Coding & UI Generation — `"build a login page"`
 
-*(In an ongoing chat where Turn 1 mentioned building **Vektor**, an edge release tool—`/enc` automatically reuses that product context instead of generating a generic purple SaaS template.)*
+*(Real HTML pages generated from `"build a login page"` without `/enc` vs. with `/enc`. Click the live links below to inspect both in your browser.)*
 
-| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta UI Playbook + Context Reuse) |
+| Without `/enc` (Raw Prompt) | With `/enc` (Enhanced Prompt → Lumio Login) |
 |---|---|
 | ![Login page without /enc](assets/login-before.png) | ![Login page with /enc](assets/login-after.png) |
-| **Distributional convergence:** purple-to-pink hue gradient, glowing blobs, `"Welcome Back!!"` gradient heading, `ALL CAPS` tracked labels, no password visibility toggle, no SSO state, generic `"Supercharge your seamless workflow"` filler. | **Product-specific craft:** warm graphite neutral ramp on a strict `4px` grid, `>14:1` off-white CTA, sentence-case hierarchy, GitHub + Passkey SSO, SAML domain detection state, show/hide toggle, and one focal canary-latency preview card with `tabular-nums` figures. |
+| [**▶ Open Live Raw Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-without-enc.html) · [View HTML](demos/login-without-enc.html) | [**▶ Open Live Lumio `/enc` Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-with-enc.html) · [View HTML](demos/login-with-enc.html) |
+| Plain 350px white box on a basic gradient, Arial font, two bare inputs, `alert("Login button clicked!")`, no password toggle, no Remember me, no Forgot password, no OAuth, no loading or inline feedback, not responsive. | Full split-screen **Lumio** layout (`DM Sans` + `Manrope`), branded hero panel with animated orbit, `SHOW/HIDE` password toggle, `minlength="8"` validation, Remember me + Forgot password, disabled loading state (`"Please wait..."`), accessible `role="status"` inline feedback, Google OAuth button, and mobile breakpoints. |
 
 ---
 
@@ -35,12 +36,15 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 ---
 
-### 3. Coded Animation — `"build a solar system orbit animation"`
+### 3. Interactive Coded Animation (2D vs. 3D) — `"create a code for animation of solar system of all planets with its moons revolving around sun."`
 
-| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta Motion & Physics Playbook) |
+*(Real single-file HTML animations generated from the same request without `/enc` vs. with `/enc`. Click the live links to drag, orbit, and zoom both in your browser.)*
+
+| Without `/enc` (Flat 2D CSS Orbits) | With `/enc` (Interactive 3D Canvas Simulation) |
 |---|---|
-| ![Solar system orbit without /enc](assets/video-before.gif) | ![Solar system orbit with /enc](assets/video-after.gif) |
-| Flat 2D black canvas, plain yellow circle, 3 flat circular wireframes, 3 flat colored dots moving at stiff constant linear speed, no depth, no trails, plain Arial label. | **Exact same solar orbit concept—upgraded:** deep `#080A0F` starfield, breathing layered solar corona, 3 tilted 3D-projected elliptical tracks with front/back depth sorting, Keplerian speed variation (`e=0.18`), 14-step decaying orbital trails, Earth + orbiting Moon, ringed Saturn, and `tabular-nums` telemetry. |
+| ![2D Solar System without /enc](assets/video-before.gif) | ![3D Solar System with /enc](assets/video-after.gif) |
+| [**▶ Launch Live 2D Demo**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) · [View 2D Code](demos/solar-2d-without-enc.html) | [**▶ Launch Live 3D Demo (Drag & Zoom)**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html) · [View 3D Code](demos/solar-3d-with-enc.html) |
+| Flat top-down 2D CSS circles, fixed camera angle (no 3D tilt or drag-to-orbit), simple flat ring on Saturn, basic scale zoom, no hover telemetry, no asteroid belt, no orbit/label toggles. | **Full 3D perspective Canvas engine:** drag-to-orbit yaw/pitch camera, scroll zoom, 340-star 3D celestial sphere, 200-rock 3D asteroid belt, tilted 3D planetary & moon orbits (including retrograde Triton), back/front occluding Saturn & Uranus rings, Sun-facing directional shading, hover tooltips (AU distance, orbital period, moons), `Space` to pause, orbit/label toggles, and `devicePixelRatio` resize handling. |
 
 ---
 
@@ -58,7 +62,7 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 - [How `enhance` Lifts Even Small Models to Frontier Quality](#how-enhance-lifts-even-small-models-to-frontier-quality)
 - [Installation (Every Tool & OS)](#installation-every-tool--os)
-- [Usage (`#...#` Rules, 4-Option Gate & Context Harvesting)](#usage-rules-4-option-gate--context-harvesting)
+- [Usage](#usage)
 - [Exact Enhanced Prompts Behind All 7 Playbooks](#exact-enhanced-prompts-behind-all-7-playbooks)
 - [Token Optimization](#token-optimization)
 - [How `enhance` Compares](#how-enhance-compares)
@@ -86,9 +90,22 @@ Smaller, faster, or free-tier models (`mini`, `flash-lite`, `Haiku`, local `8B�
 
 ## Installation (Every Tool & OS)
 
-> **Important:** After installing, **completely close and reopen your IDE or AI app** (do not just open a new tab). Most tools scan their skills folder only at startup—restarting is required for `/enc` and `/enhance` to appear in the `/` autocomplete menu.
+### Option 1: Zero-Command Install — Just Ask Your AI (Mobile & Desktop)
 
-### Recommended One-Line Install (`npx skills`)
+The fastest way—works right inside **Antigravity**, **Grok (Mobile & Web)**, **ChatGPT (Mobile & Web)**, **Claude Code**, **Cursor**, **Codex**, and **OpenCode**. Copy and paste this single prompt into your AI chat:
+
+```text
+Download and install the varshith9993/enhance GitHub skill (both skills/enhance and skills/enc) so I can use /enc and /enhance in my prompts.
+```
+
+What happens automatically:
+- **Antigravity / Claude Code / Cursor / Codex / OpenCode:** clones `varshith9993/enhance` and installs both `enhance` and `enc` into your global skills folder. **Close and reopen the app** so both appear in the `/` menu.
+- **Grok (Mobile & Web):** installs both `enhance` and `enc` directly into its persistent `~/.grok/skills/` directory.
+- **ChatGPT (Mobile & Web) / Gemini Web / Claude.ai:** fetches `skills/enhance/SKILL.md` live from GitHub and activates `/enc` and `/enhance` in your chat. *(To keep it permanent across every new chat, paste `skills/enhance/SKILL.md` into Custom Instructions / Personal Preferences / Gems below.)*
+
+---
+
+### Option 2: One-Line Terminal Install (`npx skills`)
 Works identically on **Windows, macOS, and Linux**. Installs both `/enc` and `/enhance` non-interactively (never hangs on a prompt):
 
 ```bash
@@ -100,6 +117,8 @@ Project-only install (current repo only):
 ```bash
 npx skills add varshith9993/enhance --all --yes
 ```
+
+> **Important:** After any IDE/CLI install, **completely close and reopen your IDE or AI app** (do not just open a new tab). Most tools scan their skills folder only at startup—restarting is required for `/enc` and `/enhance` to show up in the `/` autocomplete menu.
 
 ---
 
@@ -192,7 +211,7 @@ Load [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) once on any web platfo
 | **Claude.ai (Free & Paid)** | **Option A (Skill ZIP):** Enable **Settings → Capabilities → Code execution and file creation**, zip the `skills/enhance/` folder (folder at ZIP root), then open **Customize → Skills → Add skill** and upload it. **Option B (Instant, works everywhere):** Paste `skills/enhance/SKILL.md` into **Settings → Profile → Personal preferences**. |
 | **ChatGPT** | Paste `skills/enhance/SKILL.md` into **Settings → Personalization → Custom Instructions** (or a Project / Custom GPT). |
 | **Gemini Web** | Paste `skills/enhance/SKILL.md` into a **Gem** (or **Saved Info**). |
-| **Grok (xAI)** | Paste `skills/enhance/SKILL.md` into **Custom Instructions** / Project instructions. |
+| **Grok (xAI — Mobile & Web)** | Send the zero-command install prompt above (`Download and install the varshith9993/enhance GitHub skill...`)—Grok installs both `enhance` and `enc` into `~/.grok/skills/` persistently. Or paste `skills/enhance/SKILL.md` into Custom Instructions. |
 | **Meta AI / Muse** | Paste `skills/enhance/SKILL.md` at the start of a chat or saved instructions slot. |
 | **Qwen Chat / Alibaba Coder** | Paste `skills/enhance/SKILL.md` into **Custom Roles** / system instructions. |
 | **DeepSeek** | Standard chat (V3): paste into system/custom instructions. Reasoning model (R1): paste directly in your first user message instead of a rigid system prompt. |
@@ -227,7 +246,7 @@ Pass `skills/enhance/SKILL.md` in the `system` message (or prepend to the first 
 
 ---
 
-## Usage (`#...#` Rules, 4-Option Gate & Context Harvesting)
+## Usage
 
 Add `/enc` or `/enhance` anywhere in your message. Both trigger the exact same workflow:
 
@@ -315,24 +334,26 @@ Enhanced prompt (pure descriptive prose—never XML):
 Three-quarter low-angle macro hero shot of matte anodized gunmetal over-ear wireless headphones resting at an angle on wet split-face black basalt stone, fine water droplets clinging to the machined aluminum yoke and micro-perforated stainless acoustic grille, memory-foam lambskin earcup catching a crisp warm 3200K bronze rim light from camera-left against a cool slate ambient fill, subtle wisp of mist drifting across the stone foreground for 3-plane depth, shot on medium-format 85mm macro at f/4, tack-sharp knurled volume dial texture with creamy dark falloff behind, editorial industrial-design campaign color grade, 16:9 composition, no floating white-background cutout, no fake neon gamer RGB glow, no text or watermarks.
 ```
 
-### 3. Coded Animation & Video — Solar Orbit Spec (Produces Proof #3 Above)
+### 3. Interactive Coded Animation — 2D vs. 3D Solar System (Produces Proof #3 Above)
 
-Raw input:
+Normal prompt (without `/enc` → produced the flat 2D CSS version):
 ```text
-build a solar system orbit animation /enc
+create a code for animation of solar system of all planets with its moons revolving around sun.
 ```
 
-Enhanced prompt (for coded Canvas / WebGL / SVG motion):
+Enhanced prompt (with `/enc` → produced the interactive 3D Canvas simulation):
 ```markdown
-Goal: Build a seamless looping 60fps coded solar system orbital animation on a `#080A0F` deep-space canvas with a subtle coordinate grid and twinkling starfield.
-- 3D projection & physics: tilt 3 elliptical orbital tracks (`-0.10 rad`) with first-order Keplerian angular speed (`e = 0.18`), front/back depth sorting relative to the sun, and depth-scaled planet radii.
-- Celestial craft: layered breathing solar corona (`#F59E0B` → `#FBBF24` → `#FFF7D6` core), Mercury, Earth with a live orbiting Moon, and ringed Saturn—each with a 14-step decaying luminous orbital trail, soft atmospheric halo, and sun-facing specular highlight.
-- Quiet chrome HUD: sentence-case top bar (`Solar orbital mechanics`) with right-aligned `tabular-nums` telemetry (`phase · Kepler e=0.18 · 60 fps`) and a bottom-left legend.
-- Anti-slop blocks: zero flat 2D circular rings, zero stiff constant-velocity dots, zero plain unstyled Arial labels.
-Self-check before finalizing: verify seamless loop continuity (`t=0` matches `t=1`) and front/back occlusion around the sun.
+Goal: Build a self-contained single-file HTML/CSS/JS animated 3D Canvas solar system simulation showing the Sun, all eight planets, and their major moons orbiting smoothly.
+
+Requirements:
+- Render the Sun (glow + corona) at center on a subtle starfield background.
+- Include all 8 planets (Mercury–Neptune) with distinct colors, relative sizes, orbital speeds, orbit paths, and Saturn's rings.
+- Animate major moons orbiting parent planets (Earth: Moon; Mars: Phobos, Deimos; Jupiter: Io, Europa, Ganymede, Callisto; Saturn: Titan, Enceladus; Uranus: Titania, Oberon; Neptune: Triton).
+- Controls: play/pause, speed slider, orbit/label toggles, reset view.
+- Edge cases: responsive resize with devicePixelRatio, requestAnimationFrame with clamped delta time, non-linear spacing/sizing so inner orbits stay readable.
 ```
 
-*(For AI video generators like Veo 3, Sora, Runway, and Kling, `/enc` switches automatically to pure director prose: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s → 2–5s → 5–8s]` + `[Setting & Light Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Dialogue]`.)*
+*(Try both live: [**2D Without `/enc`**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) vs. [**3D With `/enc`**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html). For AI video generators like Veo 3, Sora, Runway, and Kling, `/enc` switches automatically to pure director prose: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s → 2–5s → 5–8s]` + `[Setting & Light Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Dialogue]`.)*
 
 ### 4. General Q&A — Security Decision (Produces Proof #4 Above)
 
@@ -465,13 +486,18 @@ enhance/
 │   └── detect-env.mjs          # Optional zero-dependency CLI/SDK host detector
 ├── profiles/
 │   └── model-profiles.md       # Extended model & high-craft domain reference (docs only)
+├── demos/
+│   ├── login-without-enc.html  # Live demo: raw HTML login page
+│   ├── login-with-enc.html     # Live demo: /enc Lumio login page
+│   ├── solar-2d-without-enc.html # Live demo: 2D CSS solar system
+│   └── solar-3d-with-enc.html  # Live demo: /enc 3D Canvas solar system
 ├── assets/
 │   ├── login-before.png        # Live proof: raw login page UI
-│   ├── login-after.png         # Live proof: /enc login page UI
+│   ├── login-after.png         # Live proof: /enc Lumio login page UI
 │   ├── headphones-before.jpg   # Live proof: raw headphones image
 │   ├── headphones-after.jpg    # Live proof: /enc headphones image
-│   ├── video-before.gif        # Live proof: raw 2D solar orbit animation
-│   ├── video-after.gif         # Live proof: /enc 3D Keplerian solar orbit animation
+│   ├── video-before.gif        # Live proof: 2D solar system without /enc
+│   ├── video-after.gif         # Live proof: 3D solar system with /enc
 │   └── README.md               # Asset details
 ├── README.md
 ├── .gitignore

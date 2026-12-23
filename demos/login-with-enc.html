@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8f7ff">
+<title>Login | Lumio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #7055e8;
+    --dark: #211b3b;
+    --muted: #9691a8;
+    --border: #eae7f2;
+}
+
+body {
+    min-height: 100vh;
+    background: #f8f7fc;
+    font-family: 'DM Sans', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    color: var(--dark);
+}
+
+.container {
+    width: 100%;
+    max-width: 1120px;
+    min-height: 680px;
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    background: white;
+    border-radius: 25px;
+    overflow: hidden;
+    box-shadow: 0 25px 80px rgba(52, 36, 100, 0.10);
+}
+
+/* LEFT SECTION */
+
+.left {
+    position: relative;
+    overflow: hidden;
+    padding: 42px;
+    color: white;
+    background: linear-gradient(145deg, #211743, #4932a5 55%, #9277f5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.left::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.08);
+    top: 100px;
+    left: -170px;
+}
+
+.left::after {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.17);
+    right: -100px;
+    bottom: -90px;
+}
+
+.logo {
+    font-family: 'Manrope', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    position: relative;
+    z-index: 2;
+}
+
+.logo span {
+    color: #c6b8ff;
+}
+
+.hero {
+    position: relative;
+    z-index: 2;
+    max-width: 430px;
+}
+
+.hero-tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 9px 15px;
+    border-radius: 30px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-bottom: 27px;
+}
+
+.hero h1 {
+    font-family: 'Manrope', sans-serif;
+    font-size: clamp(35px, 4vw, 51px);
+    line-height: 1.2;
+    letter-spacing: -2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #c9baff;
+}
+
+.hero p {
+    color: #ddd7fa;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 350px;
+}
+
+.decorative {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    height: 105px;
+    margin-top: 30px;
+}
+
+.orbit {
+    position: absolute;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.25);
+    left: 40%;
+    top: 0;
+}
+
+.orbit::after {
+    content: "";
+    position: absolute;
+    inset: 17px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #c7b5ff, #7960e7);
+    box-shadow: 0 0 50px rgba(195,173,255,0.4);
+}
+
+.left-footer {
+    position: relative;
+    z-index: 2;
+    font-size: 11px;
+    color: #d4cafa;
+}
+
+/* RIGHT SECTION */
+
+.right {
+    padding: 55px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.top-text {
+    text-align: right;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 48px;
+}
+
+.top-text a {
+    color: var(--primary);
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.heading {
+    margin-bottom: 32px;
+}
+
+.heading h2 {
+    font-family: 'Manrope', sans-serif;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: -1.3px;
+    margin-bottom: 9px;
+}
+
+.heading p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.group {
+    margin-bottom: 20px;
+}
+
+.group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.input-box {
+    position: relative;
+}
+
+.input-box input {
+    width: 100%;
+    height: 51px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0 45px 0 15px;
+    font-size: 13px;
+    font-family: inherit;
+    outline: none;
+    background: #fdfcff;
+    color: var(--dark);
+}
+
+.input-box input::placeholder {
+    color: #b4afc2;
+}
+
+.input-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #a39bb9;
+    font-size: 16px;
+}
+
+.toggle {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: var(--primary);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 3px 0 25px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #777187;
+}
+
+.remember input {
+    accent-color: var(--primary);
+    width: 15px;
+    height: 15px;
+}
+
+.options a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.submit {
+    width: 100%;
+    height: 51px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(100deg, #7055e8, #9775f5);
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 7px 18px rgba(112,85,232,0.22);
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: #aaa5b7;
+    font-size: 10px;
+    font-weight: 700;
+    margin: 26px 0;
+}
+
+.separator::before,
+.separator::after {
+    content: "";
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+}
+
+.google {
+    height: 49px;
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 11px;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 12px;
+    color: #393347;
+}
+
+.google svg {
+    width: 19px;
+    height: 19px;
+}
+
+.bottom {
+    text-align: center;
+    color: #a09aac;
+    font-size: 11px;
+    margin-top: 27px;
+}
+
+.bottom a {
+    color: var(--primary);
+    text-decoration: none;
+    font-weight: 700;
+}
+</style>
+</head>
+
+<body>
+
+<main class="container">
+    <section class="left">
+        <div class="logo">lumio<span>.</span></div>
+        <div class="hero">
+            <div class="hero-tag">✦ YOUR DIGITAL SPACE</div>
+            <h1>Everything starts with a <span>simple login.</span></h1>
+            <p>A better way to connect, create and accomplish more. Your journey begins here.</p>
+            <div class="decorative"><div class="orbit"></div></div>
+        </div>
+        <div class="left-footer">© 2026 Lumio. Designed for better experiences.</div>
+    </section>
+
+    <section class="right">
+        <div class="top-text">New here? <a href="#">Create account</a></div>
+        <div class="heading">
+            <h2>Welcome back 👋</h2>
+            <p>Enter your details to access your account.</p>
+        </div>
+        <form>
+            <div class="group">
+                <label for="email">Email address</label>
+                <div class="input-box">
+                    <input type="email" id="email" placeholder="you@example.com">
+                    <span class="input-icon">✉</span>
+                </div>
+            </div>
+            <div class="group">
+                <label for="password">Password</label>
+                <div class="input-box">
+                    <input type="password" id="password" placeholder="Enter your password">
+                    <button type="button" class="toggle">SHOW</button>
+                </div>
+            </div>
+            <div class="options">
+                <label class="remember"><input type="checkbox"> Remember me</label>
+                <a href="#">Forgot password?</a>
+            </div>
+            <button type="submit" class="submit">Sign in to your account →</button>
+        </form>
+        <div class="separator">OR CONTINUE WITH</div>
+        <button type="button" class="google">
+            <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.79-.07-1.54-.19-2.27h-11.3v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/><path fill="#34A853" d="M12.255 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96h-3.98v3.09C3.515 21.3 7.565 24 12.255 24z"/><path fill="#FBBC05" d="M5.525 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62h-3.98a11.86 11.86 0 0 0 0 10.76l3.98-3.09z"/><path fill="#EA4335" d="M12.255 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C18.205 1.19 15.495 0 12.255 0c-4.69 0-8.74 2.7-10.71 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/></svg>
+            Continue with Google
+        </button>
+        <div class="bottom">By continuing, you agree to our <a href="#">Terms</a> and <a href="#">Privacy Policy</a>.</div>
+    </section>
+</main>
+
+</body>
+</html>

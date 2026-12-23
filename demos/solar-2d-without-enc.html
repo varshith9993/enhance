@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Solar System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #02030b;
+    color: white;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.header {
+    position: fixed;
+    top: 20px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+.header h1 {
+    font-size: 25px;
+    letter-spacing: 3px;
+    color: #fff;
+    text-shadow: 0 0 15px #7a8cff;
+}
+
+.header p {
+    margin-top: 7px;
+    font-size: 11px;
+    color: #929ab9;
+    letter-spacing: 2px;
+}
+
+.space {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+#stars {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.system {
+    position: relative;
+    width: 1100px;
+    height: 1100px;
+    flex-shrink: 0;
+    transform-origin: center;
+    transition: transform 0.3s;
+}
+
+/* SUN */
+
+.sun {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff9b0, #ffbd22 45%, #ff5b00);
+    box-shadow:
+        0 0 25px #ffb300,
+        0 0 60px #ff8c00,
+        0 0 110px rgba(255,130,0,0.7);
+    z-index: 5;
+    animation: sunGlow 3s infinite alternate;
+}
+
+@keyframes sunGlow {
+    from { box-shadow: 0 0 25px #ffb300, 0 0 60px #ff8c00; }
+    to { box-shadow: 0 0 40px #ffdb4d, 0 0 100px #ff7200; }
+}
+
+/* ORBITS */
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(160,175,255,0.18);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* PLANETS */
+
+.planet-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate linear infinite;
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+.planet {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: inset -5px -5px 10px rgba(0,0,0,0.6),
+                0 0 12px rgba(255,255,255,0.1);
+}
+
+.planet:hover {
+    filter: brightness(1.5);
+}
+
+.label {
+    position: absolute;
+    top: -23px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    white-space: nowrap;
+    color: #d8d9ed;
+    text-shadow: 0 0 8px black;
+    pointer-events: none;
+}
+
+/* Planet colors */
+
+.mercury { background: radial-gradient(circle at 30% 30%, #ddd, #777, #444); }
+.venus { background: radial-gradient(circle at 30% 30%, #fff0b0, #d58a42, #70421c); }
+.earth { background: radial-gradient(circle at 30% 30%, #8ce6ff, #1674bd, #06416d); }
+.mars { background: radial-gradient(circle at 30% 30%, #ffb08c, #cf4c24, #682010); }
+.jupiter { background: radial-gradient(circle at 30% 30%, #f5d5a3, #bc8054, #75472e); }
+.saturn { background: radial-gradient(circle at 30% 30%, #fff1bd, #c6a36b, #79603c); }
+.uranus { background: radial-gradient(circle at 30% 30%, #d2ffff, #63c9d0, #267b94); }
+.neptune { background: radial-gradient(circle at 30% 30%, #a5baff, #305bd4, #142c82); }
+
+/* Saturn rings */
+
+.saturn-ring {
+    position: absolute;
+    width: 37px;
+    height: 12px;
+    border: 3px solid rgba(222,190,130,0.8);
+    border-radius: 50%;
+    transform: translate(-50%, -50%) rotate(-20deg);
+    pointer-events: none;
+}
+
+/* MOONS */
+
+.moon-orbit {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    animation: rotate linear infinite;
+    pointer-events: none;
+}
+
+.moon {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #d8d8df;
+    box-shadow: 0 0 5px rgba(255,255,255,0.5);
+}
+
+/* CONTROLS */
+
+.controls {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(15,18,38,0.85);
+    border: 1px solid #333b60;
+    padding: 12px 18px;
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    z-index: 20;
+}
+
+button {
+    background: #222b50;
+    color: white;
+    border: 1px solid #48527c;
+    padding: 9px 14px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #4859a0;
+}
+
+.speed {
+    color: #b5bddb;
+    font-size: 12px;
+}
+
+#speed {
+    width: 85px;
+}
+
+.info {
+    position: fixed;
+    bottom: 95px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #b4bddc;
+    font-size: 11px;
+    text-align: center;
+    z-index: 10;
+    pointer-events: none;
+}
+
+@media(max-width: 600px) {
+    .header h1 { font-size: 18px; }
+    .controls { gap: 7px; padding: 9px; }
+    button { padding: 8px; font-size: 11px; }
+    .speed { display: none; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+    <h1>THE SOLAR SYSTEM</h1>
+    <p>AN INTERACTIVE JOURNEY THROUGH SPACE</p>
+</div>
+
+<canvas id="stars"></canvas>
+
+<div class="space" id="space">
+    <div class="system" id="system">
+
+        <div class="sun" title="Sun"></div>
+
+        <div id="planetContainer"></div>
+
+    </div>
+</div>
+
+<div class="info">
+    Click a planet to explore its orbit
+</div>
+
+<div class="controls">
+    <button id="pause">⏸ Pause</button>
+
+    <span class="speed">Speed</span>
+    <input type="range" id="speed" min="0" max="5" step="0.1" value="1">
+
+    <button id="zoomIn">＋</button>
+    <button id="zoomOut">－</button>
+    <button id="reset">Reset</button>
+</div>
+
+<script>
+
+// PLANET DATA
+// Orbit sizes and speeds are illustrative, not to scale.
+
+const planets = [
+    {
+        name: "Mercury",
+        orbit: 100,
+        size: 9,
+        speed: 4.8,
+        color: "mercury",
+        moons: []
+    },
+    {
+        name: "Venus",
+        orbit: 155,
+        size: 15,
+        speed: 3.5,
+        color: "venus",
+        moons: []
+    },
+    {
+        name: "Earth",
+        orbit: 215,
+        size: 17,
+        speed: 2.9,
+        color: "earth",
+        moons: [
+            { size: 5, orbit: 29, speed: 2.5 }
+        ]
+    },
+    {
+        name: "Mars",
+        orbit: 275,
+        size: 13,
+        speed: 2.4,
+        color: "mars",
+        moons: [
+            { size: 3, orbit: 22, speed: 3.5 },
+            { size: 2, orbit: 30, speed: 2.2 }
+        ]
+    },
+    {
+        name: "Jupiter",
+        orbit: 355,
+        size: 35,
+        speed: 1.3,
+        color: "jupiter",
+        moons: [
+            { size: 5, orbit: 46, speed: 2.5 },
+            { size: 5, orbit: 56, speed: 2.0 },
+            { size: 4, orbit: 65, speed: 1.7 },
+            { size: 4, orbit: 75, speed: 1.4 }
+        ]
+    },
+    {
+        name: "Saturn",
+        orbit: 455,
+        size: 30,
+        speed: 0.95,
+        color: "saturn",
+        moons: [
+            { size: 5, orbit: 43, speed: 2.2 },
+            { size: 4, orbit: 53, speed: 1.9 },
+            { size: 3, orbit: 63, speed: 1.5 },
+            { size: 4, orbit: 73, speed: 1.2 },
+            { size: 3, orbit: 83, speed: 1.0 },
+            { size: 3, orbit: 93, speed: 0.8 }
+        ]
+    },
+    {
+        name: "Uranus",
+        orbit: 535,
+        size: 23,
+        speed: 0.68,
+        color: "uranus",
+        moons: [
+            { size: 4, orbit: 34, speed: 1.8 },
+            { size: 3, orbit: 44, speed: 1.4 },
+            { size: 3, orbit: 54, speed: 1.1 },
+            { size: 3, orbit: 64, speed: 0.9 }
+        ]
+    },
+    {
+        name: "Neptune",
+        orbit: 615,
+        size: 22,
+        speed: 0.5,
+        color: "neptune",
+        moons: [
+            { size: 5, orbit: 37, speed: 1.5 }
+        ]
+    }
+];
+
+const container = document.getElementById("planetContainer");
+
+planets.forEach((data, index) => {
+
+    // Orbit path
+
+    const orbit = document.createElement("div");
+    orbit.className = "orbit";
+    orbit.style.width = data.orbit * 2 + "px";
+    orbit.style.height = data.orbit * 2 + "px";
+
+    container.appendChild(orbit);
+
+    // Planet revolution
+
+    const planetOrbit = document.createElement("div");
+    planetOrbit.className = "planet-orbit";
+
+    planetOrbit.style.width = data.orbit * 2 + "px";
+    planetOrbit.style.height = data.orbit * 2 + "px";
+
+    planetOrbit.style.animationDuration =
+        (20 / data.speed) + "s";
+
+    // Planet
+
+    const planet = document.createElement("div");
+    planet.className = "planet " + data.color;
+
+    planet.style.width = data.size + "px";
+    planet.style.height = data.size + "px";
+
+    const label = document.createElement("span");
+    label.className = "label";
+    label.textContent = data.name;
+
+    planet.appendChild(label);
+
+    // Saturn ring
+
+    if (data.name === "Saturn") {
+        const ring = document.createElement("div");
+        ring.className = "saturn-ring";
+        planet.appendChild(ring);
+    }
+
+    planetOrbit.appendChild(planet);
+
+    // MOONS
+
+    data.moons.forEach((moonData, moonIndex) => {
+
+        const moonOrbit = document.createElement("div");
+        moonOrbit.className = "moon-orbit";
+
+        moonOrbit.style.width = moonData.orbit * 2 + "px";
+        moonOrbit.style.height = moonData.orbit * 2 + "px";
+
+        moonOrbit.style.animationDuration =
+            (5 / moonData.speed) + "s";
+
+        const moon = document.createElement("div");
+        moon.className = "moon";
+
+        moon.style.width = moonData.size + "px";
+        moon.style.height = moonData.size + "px";
+
+        moonOrbit.appendChild(moon);
+        planetOrbit.appendChild(moonOrbit);
+    });
+
+    container.appendChild(planetOrbit);
+});
+
+// STAR BACKGROUND
+
+const canvas = document.getElementById("stars");
+const ctx = canvas.getContext("2d");
+
+let stars = [];
+
+function createStars() {
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    stars = [];
+
+    for (let i = 0; i < 300; i++) {
+        stars.push({
+            x: Math.random() * canvas.width,
+            y: Math.random() * canvas.height,
+            size: Math.random() * 1.5,
+            alpha: Math.random()
+        });
+    }
+}
+
+function drawStars() {
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    stars.forEach(star => {
+
+        ctx.fillStyle =
+            `rgba(255,255,255,${star.alpha})`;
+
+        ctx.beginPath();
+        ctx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        ctx.fill();
+
+        star.alpha += (Math.random() - 0.5) * 0.03;
+        star.alpha = Math.max(0.2, Math.min(1, star.alpha));
+
+    });
+
+    requestAnimationFrame(drawStars);
+}
+
+createStars();
+drawStars();
+
+window.addEventListener("resize", createStars);
+
+// PAUSE / PLAY
+
+let paused = false;
+
+const pauseButton = document.getElementById("pause");
+
+pauseButton.addEventListener("click", () => {
+
+    paused = !paused;
+
+    document.querySelectorAll(".planet-orbit, .moon-orbit")
+        .forEach(el => {
+            el.style.animationPlayState =
+                paused ? "paused" : "running";
+        });
+
+    pauseButton.textContent =
+        paused ? "▶ Play" : "⏸ Pause";
+});
+
+// SPEED CONTROL
+
+document.getElementById("speed").addEventListener("input", event => {
+
+    const speed = Number(event.target.value);
+
+    document.querySelectorAll(".planet-orbit").forEach((el, i) => {
+        const base = planets[i].speed;
+        el.style.animationDuration = (20 / (base * speed || 0.0001)) + "s";
+    });
+
+    document.querySelectorAll(".moon-orbit").forEach(el => {
+        const current = Number(el.dataset.baseSpeed || 1);
+        el.style.animationDuration = (5 / (current * speed || 0.0001)) + "s";
+    });
+
+});
+
+// ZOOM
+
+let zoom = 0.75;
+
+const system = document.getElementById("system");
+
+function updateZoom() {
+    system.style.transform = `scale(${zoom})`;
+}
+
+document.getElementById("zoomIn").onclick = () => {
+    zoom = Math.min(1.2, zoom + 0.1);
+    updateZoom();
+};
+
+document.getElementById("zoomOut").onclick = () => {
+    zoom = Math.max(0.3, zoom - 0.1);
+    updateZoom();
+};
+
+document.getElementById("reset").onclick = () => {
+    zoom = 0.75;
+    updateZoom();
+
+    document.getElementById("speed").value = 1;
+
+    document.querySelectorAll(".planet-orbit").forEach((el, i) => {
+        el.style.animationDuration =
+            (20 / planets[i].speed) + "s";
+    });
+};
+
+updateZoom();
+
+</script>
+
+</body>
+</html>

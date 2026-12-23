@@ -2,52 +2,96 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Type: Zero-Code Skill](https://img.shields.io/badge/Type-Zero--Code%20Skill-green.svg)](skills/enhance/SKILL.md)
-[![Models: Multi-AI](https://img.shields.io/badge/Models-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Grok%20%7C%20More-orange.svg)](#supported-models--domains)
+[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20DeepSeek%20%7C%20More-orange.svg)](#supported-models--domains)
 [![Token Overhead: Ultra-Low](https://img.shields.io/badge/Token%20Overhead-Ultra--Low-purple.svg)](#token-optimization)
 
-A lightweight, zero-code AI skill that upgrades rough prompts right inside your active chat before your AI runs them.
+A high-craft, zero-code AI skill that upgrades rough prompts into model-native specifications right inside your active chat—lifting even free, `mini`, or local `8B` models to frontier-grade output.
 
-Both **`/enc`** and **`/enhance`** are included as separate skill entries, so **both appear in your `/` autocomplete menu** and run the exact same workflow. Your own AI tightens your prompt using the conversation you are already in, shapes it for its own model family or media generator, and asks permission with **4 options** before touching anything.
+Both **`/enc`** and **`/enhance`** ship as separate skill entries, so **both appear in your `/` autocomplete menu** and run the exact same workflow. Your own AI harvests context from the conversation you are already in, locks in concrete engineering/design/directorial decisions instead of generic filler, packages the prompt for its own model family, and asks permission with **4 options** before executing anything.
 
-Works for **normal Q&A**, **coding & UI**, **agentic workflows**, **image generation**, **video generation**, and **audio/music/voice**.
+Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strategy**, **agentic repo workflows**, **image generation**, **video generation**, and **audio/music/voice**.
+
+---
+
+## Live Before vs. After Proof (4 Domains)
+
+### 1. Coding & UI Generation — `"build a login page"`
+
+*(In an ongoing chat where Turn 1 mentioned building **Vektor**, an edge release tool—`/enc` automatically reuses that product context instead of generating a generic purple SaaS template.)*
+
+| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta UI Playbook + Context Reuse) |
+|---|---|
+| ![Login page without /enc](assets/login-before.png) | ![Login page with /enc](assets/login-after.png) |
+| **Distributional convergence:** purple-to-pink hue gradient, glowing blobs, `"Welcome Back!!"` gradient heading, `ALL CAPS` tracked labels, no password visibility toggle, no SSO state, generic `"Supercharge your seamless workflow"` filler. | **Product-specific craft:** warm graphite neutral ramp on a strict `4px` grid, `>14:1` off-white CTA, sentence-case hierarchy, GitHub + Passkey SSO, SAML domain detection state, show/hide toggle, and one focal canary-latency preview card with `tabular-nums` figures. |
+
+---
+
+### 2. Image Generation — `"product photo of wireless headphones"`
+
+| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta Image Playbook) |
+|---|---|
+| ![Headphones without /enc](assets/headphones-before.jpg) | ![Headphones with /enc](assets/headphones-after.jpg) |
+| Center-locked stock catalog render on a plain gray block, flat uniform lighting, generic plastic shell. | Low-angle `85mm f/4` macro on wet split-face black basalt, water droplets beading on anodized gunmetal and micro-perforated acoustic grille, `3200K` bronze rim light against cool slate fill, subtle foreground mist for 3-plane depth. |
+
+---
+
+### 3. Video Generation — `"espresso pouring into a cup"`
+
+*(Animated 3-beat shot progression preview comparing an unguided raw prompt against `/enc`'s Veo 3 / Sora cinema shot grammar.)*
+
+| Without `/enc` (Raw Prompt) | With `/enc` (Time-Coded Veo 3 / Sora Playbook) |
+|---|---|
+| ![Video without /enc](assets/video-before.gif) | ![Video with /enc](assets/video-after.gif) |
+| Single flat daylight kitchen angle on a white mug, static framing, no beat progression, no audio direction. | **Single physical `100mm f/2.8` macro rig push across 3 beats:** `0–2s` low-angle brass bottomless basket beading amber droplets in `2800K` backlit steam → `2–5s` twin tiger-striped crema ribbons swirling into a double-wall glass on dark walnut → `5–8s` rim settle + synced rotary-pump & pour foley cue. |
+
+---
+
+### 4. General Question Answering — `"is storing JWT in localStorage safe?"`
+
+ Even on a fast `mini` or free-tier model, `/enc` eliminates textbook fluff and forces concrete mechanisms, thresholds, and self-verification:
+
+| Without `/enc` (Typical Raw Answer) | With `/enc` (Enhanced Prompt → Resulting Answer) |
+|---|---|
+| *"JSON Web Tokens (JWT) are an open industry standard (RFC 7519) used for securely transmitting information between parties as a JSON object. Storing JWTs in `localStorage` is convenient across page reloads, though it has pros and cons regarding XSS and CSRF. Depending on your specific security requirements, you may want to consider cookies or other approaches..."* <br><br>*(160+ words of Wikipedia definitions and "it depends" hedging—no concrete architecture decision.)* | **Verdict:** Unsafe for any app rendering untrusted user content, third-party analytics/chat scripts, or rich Markdown—**one XSS payload (`localStorage.getItem`) silently exfiltrates every active token.**<br><br>**Architecture rule by stack:**<br>1. **Same-site web app / SSR:** Store session or refresh token in `Set-Cookie: HttpOnly; Secure; SameSite=Lax; Path=/api/auth` (blocks JS read completely) + verify `Origin`/CSRF header on state-changing routes.<br>2. **SPA + separate API domain:** Keep short-lived access JWT (`<= 10 min`) **in JS memory only** (closure/store variable, never `localStorage`), paired with an `HttpOnly` rotating refresh-token cookie.<br>3. **Only acceptable `localStorage` case:** Throwaway local prototypes with zero third-party scripts, strict CSP (`script-src 'self'`), and no sensitive user/billing data. |
 
 ---
 
 ## Table of Contents
 
-- [How Prompts Actually Work](#how-prompts-actually-work)
+- [How `enhance` Lifts Even Small Models to Frontier Quality](#how-enhance-lifts-even-small-models-to-frontier-quality)
 - [Installation (Every Tool & OS)](#installation-every-tool--os)
-- [Usage](#usage)
-- [Real-World Before vs. After Examples](#real-world-before-vs-after-examples)
+- [Usage (`#...#` Rules, 4-Option Gate & Context Harvesting)](#usage-rules-4-option-gate--context-harvesting)
+- [Exact Enhanced Prompts Behind All 7 Playbooks](#exact-enhanced-prompts-behind-all-7-playbooks)
 - [Token Optimization](#token-optimization)
 - [How `enhance` Compares](#how-enhance-compares)
-- [Supported Models & Domains](#supported-models--domains)
+- [Supported Models & Host Detection](#supported-models--host-detection)
 - [Proof: Research, Official Docs & Videos](#proof-research-official-docs--videos)
-- [Live Proof](#live-proof)
 - [Repository Layout](#repository-layout)
 - [Contributing & License](#contributing--license)
 
 ---
 
-## How Prompts Actually Work
+## How `enhance` Lifts Even Small Models to Frontier Quality
 
-An AI model predicts the next token from the context you give it. When a prompt is vague, the model fills in every missing choice with a generic average:
+Most prompt rewriters turn a 5-word request into 150 words of **statistical defaults** (*"build a modern, clean, responsive UI with robust error handling"*). Because AI models already default to their statistical average, repeating defaults wastes tokens and produces the exact same output.
 
-1. **Missing specifics** lead to wrong assumptions, missing edge cases, and extra fix-it turns.
-2. **Wrong structure for the model** hurts accuracy—even when the words mean the exact same thing.
-3. **Wrong vocabulary for the domain** weakens output (wrapping a Midjourney prompt in XML hurts quality, while giving Claude XML sections helps).
-4. **Filler words waste context** without adding information.
+Smaller, faster, or free-tier models (`mini`, `flash-lite`, `Haiku`, local `8B–14B` Ollama models) also fail for a second reason: they stream tokens immediately without decomposing sub-steps or checking edge cases.
 
-`enhance` solves all four inside the chat you already have open—without sending your message to an external website or adding clarifying-question loops.
+`enhance` fixes both in ~100–200 high-density words:
+
+1. **High-Delta Craft Decisions + Anti-Slop Blocks:** Every line commits to a specific architectural, visual, analytical, or optical choice the raw prompt left open, and explicitly blocks that domain's #1 AI-slop failure mode.
+2. **Plan-and-Solve Ordering:** Complex coding, Q&A, and agentic requests are sequenced into ordered steps so lower-tier models never drop middle constraints.
+3. **Recency-Zone Self-Verification Rubric:** Text, coding, and agentic prompts end with a 2–3 item binary self-check (*"Before finalizing, verify..."*) right where transformer attention is strongest, forcing smaller models to catch missing edge cases before replying.
+4. **Session & IDE Context Harvesting (`0` extra turns):** Reuses your current conversation, active open files, tech stack, and design tokens automatically without interrogating you with clarifying questions.
 
 ---
 
 ## Installation (Every Tool & OS)
 
-> **Important:** After installing, **completely close and reopen your IDE or AI app** (do not just open a new tab). Most tools only scan their skills folder at startup—restarting is required for `/enc` and `/enhance` to show up in the `/` autocomplete menu.
+> **Important:** After installing, **completely close and reopen your IDE or AI app** (do not just open a new tab). Most tools scan their skills folder only at startup—restarting is required for `/enc` and `/enhance` to appear in the `/` autocomplete menu.
 
 ### Recommended One-Line Install (`npx skills`)
-Works the same on **Windows, macOS, and Linux**. Installs both `/enc` and `/enhance` non-interactively (no stuck menu):
+Works identically on **Windows, macOS, and Linux**. Installs both `/enc` and `/enhance` non-interactively (never hangs on a prompt):
 
 ```bash
 npx skills add varshith9993/enhance -g --all --yes
@@ -63,7 +107,7 @@ npx skills add varshith9993/enhance --all --yes
 
 ### Direct Global Install (Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI)
 
-These commands install **both** `enhance/` and `enc/` into the exact global folder each tool reads. They overwrite any old copy cleanly.
+Each command installs **both** `enhance/` and `enc/` into the exact global folder that tool scans and overwrites any older copy cleanly.
 
 #### Antigravity (`~/.gemini/config/skills/`)
 
@@ -137,32 +181,30 @@ $t="$env:TEMP\enhance-skill"; Remove-Item $t -Recurse -Force -EA 0; git clone --
 t="$(mktemp -d)" && git clone --depth 1 https://github.com/varshith9993/enhance.git "$t" && d="$HOME/.gemini/skills" && mkdir -p "$d" && rm -rf "$d/enhance" "$d/enc" && cp -r "$t/skills/enhance" "$t/skills/enc" "$d/" && rm -rf "$t"
 ```
 
-> **Remember:** Close and reopen the tool after running any command above so `/enc` and `/enhance` appear in the `/` menu.
+> **Remember:** Close and reopen the tool after installing so `/enc` and `/enhance` appear in the `/` menu.
 
 ---
 
 ### Web Chats, Cloud IDEs & Free Plans
 
-Every web platform can use `enhance` by loading [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) once:
+Load [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) once on any web platform:
 
 | Platform | How to Add |
 |---|---|
-| **Claude.ai (Free & Paid)** | **Option A (Skill ZIP):** Enable **Settings → Capabilities → Code execution and file creation**, zip the `skills/enhance/` folder (folder at ZIP root), then go to **Customize → Skills → Add skill** and upload it. **Option B (Instant, works everywhere):** Paste `skills/enhance/SKILL.md` into **Settings → Profile → Personal preferences**. |
+| **Claude.ai (Free & Paid)** | **Option A (Skill ZIP):** Enable **Settings → Capabilities → Code execution and file creation**, zip the `skills/enhance/` folder (folder at ZIP root), then open **Customize → Skills → Add skill** and upload it. **Option B (Instant, works everywhere):** Paste `skills/enhance/SKILL.md` into **Settings → Profile → Personal preferences**. |
 | **ChatGPT** | Paste `skills/enhance/SKILL.md` into **Settings → Personalization → Custom Instructions** (or a Project / Custom GPT). |
 | **Gemini Web** | Paste `skills/enhance/SKILL.md` into a **Gem** (or **Saved Info**). |
 | **Grok (xAI)** | Paste `skills/enhance/SKILL.md` into **Custom Instructions** / Project instructions. |
 | **Meta AI / Muse** | Paste `skills/enhance/SKILL.md` at the start of a chat or saved instructions slot. |
 | **Qwen Chat / Alibaba Coder** | Paste `skills/enhance/SKILL.md` into **Custom Roles** / system instructions. |
-| **DeepSeek** | Standard chat (V3): paste into system/custom instructions. Reasoning model (R1): paste the instructions directly in your first user message instead of a rigid system prompt. |
-| **Replit Agent** | Paste `skills/enhance/SKILL.md` into **Workspace Settings → Agent Customization → Custom Instructions** (or add it to `replit.md` in a project). |
+| **DeepSeek** | Standard chat (V3): paste into system/custom instructions. Reasoning model (R1): paste directly in your first user message instead of a rigid system prompt. |
+| **Replit Agent** | Paste `skills/enhance/SKILL.md` into **Workspace Settings → Agent Customization → Custom Instructions** (or `replit.md`). |
 
 ---
 
 ### Local Models (Ollama) & Any SDK / API
 
 **Ollama (`Modelfile`):**
-Save the contents of `skills/enhance/SKILL.md` inside a `Modelfile` next to your base model:
-
 ```dockerfile
 FROM qwen2.5-coder
 SYSTEM """
@@ -170,186 +212,172 @@ SYSTEM """
 """
 ```
 
-Create and run it from your terminal (same on Windows, macOS, and Linux):
-
+Build and run in terminal (Windows, macOS, and Linux):
 ```bash
 ollama create my-enhancer -f ./Modelfile
 ollama run my-enhancer
 ```
 
 **Any SDK / API (OpenAI, Anthropic, Gemini, DeepSeek, Qwen, Grok, Meta/Llama):**
-Load `skills/enhance/SKILL.md` as the `system` message (or `system_instruction`):
-
+Pass `skills/enhance/SKILL.md` in the `system` message (or prepend to the first user message for DeepSeek-R1), and optionally use `node scripts/detect-env.mjs --json` to detect the active local host environment:
 ```json
 [
   { "role": "system", "content": "<contents of skills/enhance/SKILL.md>" },
-  { "role": "user", "content": "build a login page #under 80 words# /enc" }
+  { "role": "user", "content": "build a login page /enc" }
 ]
 ```
 
-*(For DeepSeek-R1, prepend the instructions to the user turn instead of using a rigid system prompt.)*
-
 ---
 
-## Usage
+## Usage (`#...#` Rules, 4-Option Gate & Context Harvesting)
 
-Add `/enc` or `/enhance` anywhere in your prompt. Both appear in autocomplete and execute the exact same workflow:
+Add `/enc` or `/enhance` anywhere in your message. Both trigger the exact same workflow:
 
 ```text
-build a responsive pricing page with monthly and yearly toggle /enc
+build a login page /enc
 ```
 
 ```text
-compare postgres vs sqlite for a small internal dashboard /enhance
+is storing JWT in localStorage safe? /enhance
 ```
 
 ### The 4-Option Confirmation Gate
 
-Instead of blindly running the rewritten prompt or printing a wall of chat text, the AI opens a confirmation prompt labeled `Enhanced for: <Model> · <Domain>` with strictly 4 options:
+The AI pauses before executing and opens a confirmation card labeled `Enhanced for: <Model> · <Domain>` with strictly 4 options:
 
 | Option | What Happens |
 |---|---|
-| **Yes, allow** | Runs the enhanced prompt immediately (or outputs a clean copy-paste prompt if the host lacks image/video/audio generation). |
-| **No (use original prompt)** | Ignores the enhancement and runs your original message as sent. |
-| **Retry enhancement** | Rewrites the prompt from a different angle or structure (same token cap and rules) and asks again. |
-| **User's message** | Lets you send your own edited prompt instead. |
+| **Yes, allow** | Executes the enhanced prompt immediately (or outputs a clean copy-paste prompt when the host lacks media generation). |
+| **No (use original prompt)** | Skips the enhancement and executes your original message as sent. |
+| **Retry enhancement** | Pivots to a noticeably different creative or architectural angle (same budget and rules) and asks again. |
+| **User's message** | Runs your own custom edited prompt instead. |
 
 ### Inline Rules with `#...#`
 
-Put instructions meant *for the enhancer* between `#` and `#`. They guide the rewrite and are stripped out of the final prompt.
+Wrap instructions meant *for the enhancer* between `#` and `#`. They steer the rewrite and are stripped out of the final prompt:
 
 ```text
-build a login page.
-#under 90 words, TypeScript only, no external auth libraries# /enc
+build a login page
+#under 150 words, dark graphite theme, React + Tailwind only# /enc
 ```
 
 ```text
 write a REST endpoint for user profiles
-#use C# and keep dark mode accents at #111111# /enc
-```
-
-```text
-explain how JWT refresh tokens work
-#beginner friendly, answer as a short comparison table# /enc
+#use C# and keep accent hex at #111111# /enc
 ```
 
 Parsing rules:
-- Matches from the **first `#` to the last `#`**. Any `#` characters in the middle stay literal text (so `C#` and hex colors like `#111111` work normally).
-- Empty or meaningless `#...#` spans are ignored without breaking the prompt.
-- If the main prompt itself is empty or has no clear intent, the AI invents nothing and asks in one short sentence what you want.
-
-### Conversation-Aware Context & Model Detection
-
-- **Uses your past conversation (inside the same chat):** When you run `/enc` or `/enhance` in an ongoing session, the AI already sees your earlier messages in that chat window—your stack, file paths, design tokens, and prior choices—and reuses them instead of making you repeat yourself. (It cannot read separate chats outside the current window.)
-- **Figures out the active AI automatically:** The model reads its own identity from its system context (no API calls, no extra tokens). If a wrapper hides the model name, it falls back to `Universal`.
-
-Example (same chat):
-- **Turn 1:** *"Set up a Next.js App Router project with Tailwind CSS and Lucide icons."*
-- **Turn 2:** *"add a dark mode toggle in the navbar /enc"*
-- **Result:** Targets your Next.js App Router + Tailwind + Lucide setup and existing navbar component automatically.
+- Matches from the **first `#` to the last `#`**. Any `#` characters in the middle stay literal text (`C#` and hex codes like `#111111` work normally).
+- Empty or garbled `#...#` spans are ignored safely.
+- Empty or unrecognizable main prompts never hallucinate a fake task—the AI asks one short sentence to clarify.
 
 ---
 
-## Real-World Before vs. After Examples
+## Exact Enhanced Prompts Behind All 7 Playbooks
 
-### 1. Coding & UI (Same Prompt, Tailored per Model)
+### 1. UI / Frontend — Login Page (Tailored per Model)
 
-Raw input:
+Raw input (in a chat building *Vektor*, an edge deployment tool):
 ```text
-build a login page #under 80 words# /enc
+build a login page /enc
 ```
 
-**Claude** (XML sections + brief *why* on key constraints):
+**Antigravity / Codex / Cursor** (spec-driven + craft tokens + end rubric):
+```markdown
+Goal: Build a two-column desktop/mobile sign-in screen for Vektor (edge deployment platform) in React + Tailwind.
+- Layout & grid: strict 4px spacing multiples; 560px left auth column + right product preview stage separated by a `white/8%` hairline border.
+- Palette & type: warm graphite ramp (`#0b0c0e` bg, `#101216` stage, `#15181e` controls), off-white `#f4f4f5` primary CTA with `#0b0c0e` text (`>14:1` contrast), sentence-case labels, 400/500 weights only, `tabular-nums` monospace on all telemetry figures.
+- Auth controls: `16px` `1.5`-stroke GitHub & Passkey SSO buttons, Work email input with live SAML domain detection hint, Password input with show/hide eye toggle and Reset link, 30-day session checkbox, keyboard focus rings, inline validation, and loading submit lock.
+- Focal right-stage moment: quiet chrome framing one live canary rollout telemetry card (`p99 latency`, `5xx rate`, `req/s`, latency curve, healthy region rows).
+- Anti-slop blocks: zero purple/pink hue gradients, glowing blobs, gradient headings, `ALL CAPS` tracked labels, emoji badges (`Welcome 👋`), or `Acme` copy.
+Self-check before finalizing: verify 4px spacing consistency, accessible label/focus wiring, and zero prohibited gradient/emoji tells.
+```
+
+**Claude** (semantic XML + *why* behind constraints):
 ```xml
-<goal>Build a responsive email/password login page.</goal>
+<goal>Build a responsive two-column sign-in page for Vektor (edge release platform) in React + Tailwind.</goal>
 <requirements>
-- Inputs for email and password (show/hide toggle), Remember me checkbox, Submit button.
-- Inline validation for required fields, email format, and min length; preserve typed values so users don't retype after an error.
-- Loading state disabling repeat submits, plus invalid-credentials message.
-- Links for Forgot password and Create account.
+- Left auth column on a strict 4px grid: GitHub & Passkey SSO buttons (`16px` `1.5`-stroke line icons), work email field with SAML domain detection state, password field with show/hide toggle and reset link, 30-day session checkbox, and high-contrast `#f4f4f5` primary CTA (`>14:1` contrast).
+- Right stage: quiet `#101216` chrome framing one rich live canary-rollout card (`p99 latency`, `5xx rate`, `req/s` in `tabular-nums`, SVG latency comparison curve) so product credibility carries the visual weight instead of decorative background effects.
+- States & a11y: inline validation preserving typed input, submit loading lock, visible keyboard focus rings, ARIA labels.
 </requirements>
-<constraints>Accessible labels, logical tab order, Enter-key submit.</constraints>
-<output>Modular component with separate validation logic.</output>
+<constraints>Sentence case only (400/500 weights). Block purple/pink gradients, glowing blobs, gradient headings, ALL CAPS labels, emoji badges, and Lorem ipsum.</constraints>
+<self_check>Confirm all inputs have labels/focus states, numbers use tabular-nums, and zero AI-slop tells remain.</self_check>
 ```
 
-**Codex / Cursor / Replit** (tight spec + pass/fail checks):
-```markdown
-Build a responsive login page component (email, password).
-- Controls: show/hide toggle, Remember me, Submit, Forgot password & Create account links.
-- Validation: inline errors for empty, invalid email, short password; keep input values.
-- States: loading blocks double submit; clear invalid-credentials error.
-- Accessibility: labels, tab order, Enter submits.
-Checks: invalid fields block submit with inline errors; double-click cannot submit twice.
-```
-
-**Gemini** (goal-first + short grouped bullets):
-```markdown
-Goal: Build a responsive login page with modular validation.
-- UI: email, password (show/hide toggle), Remember me, Submit, Forgot password and Create account links.
-- Validation & states: inline errors (keep typed values), loading state preventing double submits, invalid-credentials message.
-- Accessibility: labels, tab order, Enter-key submit.
-Output: Component code plus a separate validation helper.
-```
-
-### 2. Agentic / Multi-Step
+### 2. Image Generation — Headphones (Produces Proof #2 Above)
 
 Raw input:
 ```text
-refactor our checkout webhook handler to retry safely /enc
+product photo of wireless headphones /enc
+```
+
+Enhanced prompt (pure descriptive prose—never XML):
+```text
+Three-quarter low-angle macro hero shot of matte anodized gunmetal over-ear wireless headphones resting at an angle on wet split-face black basalt stone, fine water droplets clinging to the machined aluminum yoke and micro-perforated stainless acoustic grille, memory-foam lambskin earcup catching a crisp warm 3200K bronze rim light from camera-left against a cool slate ambient fill, subtle wisp of mist drifting across the stone foreground for 3-plane depth, shot on medium-format 85mm macro at f/4, tack-sharp knurled volume dial texture with creamy dark falloff behind, editorial industrial-design campaign color grade, 16:9 composition, no floating white-background cutout, no fake neon gamer RGB glow, no text or watermarks.
+```
+
+### 3. Video Generation — Espresso Shot (Produces Proof #3 Above)
+
+Raw input:
+```text
+espresso pouring into a cup /enc
+```
+
+Enhanced prompt (Veo 3 / Sora cinema formula: Camera Rig → 3 Time-Coded Beats → Lighting → Audio):
+```text
+Continuous 8-second macro cinema shot using one slow vertical dolly-and-push rig on a 100mm f/2.8 macro lens. 0–2s: start low angled slightly up at a polished brass bottomless portafilter as the first thick amber-and-mahogany tiger-striped espresso droplets bead across the steel basket holes in backlit steam. 2–5s: smoothly boom down and push toward a clear double-wall glass on a dark walnut bar as twin viscous streams coalesce into swirling golden-brown crema ribbons. 5–8s: settle at rim level as micro-foam crowns the glass and delicate steam curls through a warm 2800K side sunbeam against deep charcoal cafe bokeh. Audio: low rotary-pump hum tapering off at 5s, thick syrupy espresso stream splash, subtle crema fizz, soft porcelain spoon clink. Zero jump cuts, zero multi-axis camera morphing, no watermarks.
+```
+
+### 4. General Q&A — Security Decision (Produces Proof #4 Above)
+
+Raw input:
+```text
+is storing JWT in localStorage safe? /enc
 ```
 
 Enhanced prompt:
 ```markdown
-Goal: Make the checkout webhook handler idempotent and safe to retry without changing public API routes.
-Steps:
-1. Locate the webhook handler and its tests.
-2. Deduplicate events by provider event ID before processing state changes.
-3. Wrap DB writes in a transaction and return 2xx for duplicate events, 5xx only on retryable failures.
-4. Add tests covering duplicate delivery, partial failure rollback, and invalid signatures.
-Guardrails: Do not touch billing plans or unrelated routes.
-Done when: Existing and new webhook tests pass and git diff stays scoped to the webhook module.
+Answer whether storing JWTs in browser `localStorage` is safe for a production web application.
+1. Skip textbook RFC 7519 definitions of what a JWT is.
+2. State the exact verdict upfront and explain the concrete XSS exfiltration mechanism vs. `HttpOnly; Secure; SameSite` cookie + CSRF tradeoffs.
+3. Give clear architecture decision rules across 3 setups: (a) same-site SSR/web app, (b) SPA calling a separate API domain (in-memory access token + `HttpOnly` rotating refresh cookie), and (c) the narrow conditions where `localStorage` is acceptable.
+Self-check before finalizing: verify zero generic intro fluff and that every recommendation specifies exact cookie flags or token lifetimes.
 ```
 
-### 3. Normal Q&A / Research
+### 5. Backend / Systems Coding
 
 Raw input:
 ```text
-compare postgres vs mongodb for an early-stage saas app /enc
+write a stripe webhook handler /enc
 ```
 
 Enhanced prompt:
 ```markdown
-Compare PostgreSQL and MongoDB for an early-stage B2B SaaS app (small team, fast iteration, relational billing/user data expected).
-Cover: data modeling, migrations, ACID transactions, scaling limits, hosting cost, and developer speed.
-Include concrete "Choose Postgres when..." and "Choose MongoDB when..." criteria.
-Output: One concise comparison table followed by a 3-sentence recommendation. Skip generic definitions.
+Implement an idempotent Stripe webhook endpoint using the project's existing server framework and official Stripe SDK.
+1. Trust boundary: read the raw unparsed request buffer and verify `stripe-signature` against `STRIPE_WEBHOOK_SECRET` before any JSON parse; return `400` immediately on missing/invalid signatures.
+2. Atomic idempotency: insert `event.id` into a unique DB constraint inside the same database transaction as order/subscription state mutations; return `200` without re-running side effects when `event.id` already exists.
+3. Retry semantics: return `200` for unhandled event types, `500` on transient DB/network failures so Stripe retries safely, and log structured context without swallowing errors.
+4. Verification: include a runnable test proving duplicate `event.id` delivery mutates state once and bad signatures return `400`.
 ```
 
-### 4. Image Generation (Flux, Midjourney, Nano Banana, DALL-E, Ideogram)
+### 6. Agentic / Repo Workflow
 
 Raw input:
 ```text
-rainy tokyo coffee shop at night /enc
+fix the auth token refresh race condition across tabs /enc
 ```
 
-Enhanced prompt (pure descriptive text—no XML wrappers):
-```text
-Exterior view of a narrow Tokyo coffee shop in a rain-slicked alley at night, warm amber tungsten light spilling from foggy glass onto wet asphalt reflections, 35mm street photography aesthetic, slight film grain, shallow depth of field, muted teal shadows with glowing neon signage accents, candid atmospheric mood, 16:9 framing, no people blocking the doorway, no watermarks or garbled text.
+Enhanced prompt:
+```markdown
+Goal: Eliminate concurrent refresh-token rotation races across in-tab parallel requests and multiple open browser tabs.
+1. Recon: read the auth client, HTTP 401 interceptor, token persistence module, and existing auth tests to map every caller before editing.
+2. Guardrails: do not modify login/signup UI, public route paths, or unrelated middleware.
+3. Surgical fix: deduplicate concurrent in-tab 401 refreshes behind one shared in-flight promise, and coordinate cross-tab token rotation via `BroadcastChannel` / storage lock fallback so only one tab rotates the refresh token while peer tabs await the new session.
+4. Verification proof: add a concurrency test firing 5 simultaneous `401` responses, confirm the refresh endpoint runs once, all 5 requests replay cleanly, and existing tests + typecheck pass.
 ```
 
-### 5. Video Generation (Veo, Sora, Runway, Kling)
-
-Raw input:
-```text
-drone shot over misty mountains at sunrise /enc
-```
-
-Enhanced prompt (motion arc + camera + lighting + audio cue):
-```text
-Slow forward aerial drone push gliding just above pine ridges into a misty mountain valley at sunrise. Start low in cool blue haze, reveal golden sunlight breaking over distant peaks, end with clouds parting below the camera. Smooth stabilized motion, warm-to-cool color contrast, crisp natural detail, 8-second continuous take, ambient wind audio cue.
-```
-
-### 6. Audio / Music / Voice (Suno, Udio, ElevenLabs)
+### 7. Audio / Music / Voice (Suno, Udio, ElevenLabs)
 
 Raw input:
 ```text
@@ -358,23 +386,22 @@ lofi beat for late night coding /enc
 
 Enhanced prompt:
 ```text
-Instrumental lofi hip-hop track for late-night coding, 78 BPM, calm focused mood. Warm Rhodes electric piano chords, dusty vinyl crackle, soft swung boom-bap drums, muted round bassline. Gentle intro, steady hypnotic loop with subtle filter movement, clean fade-out, warm analog tape mix, no vocals, no abrupt drops.
+Instrumental lofi hip-hop beat for deep late-night focus, 76 BPM with a relaxed behind-the-beat MPC swing pocket. Frequency separation: warm mono sub-bass foundation, Rhodes Mk1 minor-9th chords with subtle tape wow in the midrange, dry brushed snare and unquantized hi-hats with soft rain-on-glass room ambience on top. Arrangement: [Intro] 4-bar sparse Rhodes and vinyl crackle -> [Groove] full warm drum pocket enters -> [Breakdown] 4-bar low-pass filter drop stripping drums -> [Outro] clean natural chord decay. Warm cassette saturation, uncluttered midrange, zero vocals, no harsh treble spikes or abrupt cutoff.
 ```
 
 ---
 
 ## Token Optimization
 
-Prompt enhancers fail when rewriting the prompt costs more tokens than just running the task. `enhance` is built to stay small:
+`enhance` maximizes output quality per token by removing multi-turn overhead and filler:
 
-| Optimization | How It Saves Tokens |
+| Optimization | How It Saves Tokens While Maximizing Quality |
 |---|---|
-| **Zero extra file reads** | Model styles and domain playbooks are inlined in `skills/enhance/SKILL.md`. Firing `/enc` or `/enhance` never triggers extra tool calls that re-send your whole chat history. |
-| **Zero clarifying-question loops** | Infers sensible defaults or uses chat context directly instead of burning extra back-and-forth turns before showing the prompt. |
-| **Proportional word caps** | Keeps rewrites tight: **35–80 words** (Q&A / quick edit / media), **80–150 words** (coding / UI / agentic), **150–220 words max** (full apps). |
-| **Filler stripping** | Removes polite fluff ("please", "act as an expert") and empty adjectives ("modern", "robust", "seamless"). |
-| **Conversation reuse** | References existing stack, paths, and decisions instead of repeating them. |
-| **Fewer fix-it turns** | Spending ~60–140 tokens once up front avoids multi-thousand-token correction loops caused by vague prompts. |
+| **Zero external file reads** | The entire runtime engine lives inside [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) (~1,200 words). Running `/enc` never triggers extra file-read tool calls that re-send your whole chat history. |
+| **Zero clarifying-question loops** | Harvests active chat/IDE context directly instead of burning 1–3 multi-thousand-token Q&A turns before showing the prompt. |
+| **100% high-delta words** | Strips polite fluff (*"please"*, *"act as an expert"*) and average filler (*"modern"*, *"robust"*, *"seamless"*); every word locks a concrete decision or blocks an AI-slop default. |
+| **Right-sized word caps** | **45–90 words** (quick Q&A/fix), **80–155 words** (deep Q&A or Image/Video/Audio), **115–220 words** (coding/UI/agentic), **180–280 words max** (full app). |
+| **Eliminates rework loops** | Spending ~120–190 high-craft tokens once prevents 3–5 multi-thousand-token *"fix the broken design / missing edge case"* turns. |
 
 ---
 
@@ -382,64 +409,41 @@ Prompt enhancers fail when rewriting the prompt costs more tokens than just runn
 
 | Feature | `varshith9993/enhance` | `nidhinjs/prompt-master` | `github/awesome-copilot` | `krunalkanojiya22/prompt-enhancer` | `stitch-skills` / `open-design` |
 |---|---|---|---|---|---|
-| **Primary focus** | Multi-domain, low-token, in-place enhancer | Multi-tool prompt generator (30+ platforms) | General Copilot chat prompt optimizer | Messy / spoken rough ideas | UI/UX & frontend design prompts |
-| **Domains covered** | Q&A, Coding, Agentic, Image, Video, Audio | Coding, Chat, Image/Video | General chat / `.prompt.md` | General text & coding | UI / Frontend only |
-| **Model-specific formatting** | Auto-detects active model (no extra reads) | Routes across platform templates | Mostly model-agnostic | General structured draft | Design-system / Stitch focused |
-| **Conversation-aware** | Reuses active chat context | Limited (often asks upfront) | Builds from editor context | Draft-focused | Uses `DESIGN.md` context |
+| **Primary focus** | High-delta, low-token, in-place enhancer + small-model uplift | Multi-tool prompt generator (30+ platforms) | General Copilot chat prompt optimizer | Messy / spoken rough ideas | UI/UX & frontend design prompts |
+| **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Filler stripping + templates | General clarity cleanup | General structured draft | UI/UX visual vocabulary only |
+| **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Model recency hints | No | No | No |
+| **Host & model auto-detection** | **Antigravity, Claude, Codex, Cursor, Gemini, DeepSeek, Qwen, Grok, Llama & CLI detector** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
 | **Clarifying questions** | **No** (zero extra turns) | Yes (up to 3 questions) | No | Minimal | No |
 | **Inline `#...#` rules** | **Yes** (literal middle `#`) | No | No | No | No |
-| **4-option in-place gate** | **Yes** (Allow / Original / Retry / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
+| **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
 | **Both `/enc` & `/enhance` autocomplete** | **Yes** (`skills/enc` + `skills/enhance`) | No | No | No | No |
 
 ---
 
-## Supported Models & Domains
+## Supported Models & Host Detection
 
-- **Models (auto-detected for text, coding, and agentic tasks):** Claude, Codex / GPT, Cursor, OpenCode, Replit Agent, Gemini, Grok (xAI), DeepSeek, Qwen / Alibaba Coder, Meta / Llama / Muse, and Universal fallback.
-- **Media domains (pure descriptive prompts, no XML wrappers):** Image (Flux, Midjourney, Nano Banana, DALL-E, Ideogram), Video (Veo, Sora, Runway, Kling), and Audio (Suno, Udio, ElevenLabs).
-- Full human-readable notes live in [profiles/model-profiles.md](profiles/model-profiles.md).
+- **Zero-token inline self-detection** inside chat and IDE sessions across **Antigravity**, **Claude** (Claude Code & Claude.ai Free/Pro), **Codex / ChatGPT / GPT**, **Cursor**, **OpenCode**, **Replit Agent**, **GitHub Copilot**, **Windsurf**, **Gemini** (App / CLI / API), **Grok (xAI)**, **DeepSeek (V3 & R1)**, **Qwen / Alibaba Coder**, **Meta AI / Llama / Muse / Local Ollama**, plus `Universal` fallback.
+- **Optional CLI / SDK detector:** run `node scripts/detect-env.mjs` (or `node scripts/detect-env.mjs --json`) in terminal wrappers or automation pipelines to detect the active host or API provider with zero external packages.
+- Extended reference: [profiles/model-profiles.md](profiles/model-profiles.md).
 
 ---
 
 ## Proof: Research, Official Docs & Videos
 
 ### Peer-Reviewed & arXiv Research
-- **Sclar et al. (ICLR 2024)** — [*Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design*](https://arxiv.org/abs/2310.11324): Meaning-preserving prompt formatting changes alone (spacing, separators, layout) swung accuracy by up to **76 points** on LLaMA-2-13B. Different models correlated poorly on which format worked best.
-- **He et al. (2024)** — [*Does Prompt Formatting Have Any Impact on LLM Performance?*](https://arxiv.org/abs/2411.10541): Identical task content formatted as plain text, Markdown, JSON, and YAML produced up to **40% variance** on GPT-3.5-turbo, with no single format winning across every model and task.
+- **Sclar et al. (ICLR 2024)** — [*Quantifying Language Models' Sensitivity to Spurious Features in Prompt Design*](https://arxiv.org/abs/2310.11324): Meaning-preserving prompt formatting changes alone swung accuracy by up to **76 points** on LLaMA-2-13B, and models correlated poorly on which format performed best.
+- **He et al. (2024)** — [*Does Prompt Formatting Have Any Impact on LLM Performance?*](https://arxiv.org/abs/2411.10541): Identical task content formatted across plain text, Markdown, JSON, and YAML produced up to **40% variance** on GPT-3.5-turbo, with no single format winning across every model and task.
+- **Wang et al. (ACL 2023)** — [*Plan-and-Solve Prompting: Improving Zero-Shot Chain-of-Thought Reasoning by Large Language Models*](https://arxiv.org/abs/2305.04091): Explicitly decomposing tasks into planning before execution consistently closes reasoning and missing-step errors, particularly on smaller models.
 
 ### Official Model-Lab Prompting Guides
-- [Anthropic — Use XML tags for Claude](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
-- [OpenAI — Prompt Engineering Guide](https://platform.openai.com/docs/guides/prompt-engineering)
+- [Anthropic — Prompt Engineering Overview & XML Structuring](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/use-xml-tags)
+- [OpenAI — Prompt Engineering & GPT-4.1 Cookbook Guide](https://cookbook.openai.com/examples/gpt4-1_prompting_guide)
 - [Google — Gemini Prompt Design Strategies](https://ai.google.dev/gemini-api/docs/prompting-strategies)
 
 ### Official Video Channels & Talks
 - [Anthropic (@anthropic-ai)](https://www.youtube.com/@anthropic-ai) — search *"Prompting 101 | Code w/ Claude"* for Anthropic Applied AI's live before/after prompting workshop.
-- [OpenAI (@OpenAI)](https://www.youtube.com/@OpenAI) — developer workshops covering task definition, constraints, and evaluation.
-- [Google for Developers (@GoogleDevelopers)](https://www.youtube.com/@GoogleDevelopers) — Gemini prompt design sessions.
-
----
-
-## Live Proof
-
-Track real side-by-side tests (raw prompt vs. `/enc` or `/enhance`) here. See [assets/README.md](assets/README.md) for screenshot filenames.
-
-| Task | Model | Raw Prompt Result | With `/enc` Result | Turns Saved |
-|---|---|---|---|---|
-| Coding: responsive login page | _add model_ | _fill after test_ | _fill after test_ | _e.g. 3 → 1_ |
-| Image: rainy Tokyo coffee shop | _add model_ | _fill after test_ | _fill after test_ | _e.g. 4 → 1_ |
-| Q&A: Postgres vs MongoDB | _add model_ | _fill after test_ | _fill after test_ | _e.g. 2 → 1_ |
-
-<!--
-Uncomment once you add screenshots to assets/ (see assets/README.md):
-
-| Coding (Without `/enc`) | Coding (With `/enc`) |
-|---|---|
-| ![Coding Before](assets/coding-before.png) | ![Coding After](assets/coding-after.png) |
-
-| Image (Without `/enc`) | Image (With `/enc`) |
-|---|---|
-| ![Image Before](assets/image-before.png) | ![Image After](assets/image-after.png) |
--->
+- [OpenAI (@OpenAI)](https://www.youtube.com/@OpenAI) — developer workshops covering task specification, agentic persistence, and evaluation.
+- [Google for Developers (@GoogleDevelopers)](https://www.youtube.com/@GoogleDevelopers) — Gemini & Veo directorial prompting sessions.
 
 ---
 
@@ -449,13 +453,21 @@ Uncomment once you add screenshots to assets/ (see assets/README.md):
 enhance/
 ├── skills/
 │   ├── enhance/
-│   │   └── SKILL.md            # Main /enhance runtime instructions (self-contained)
+│   │   └── SKILL.md            # Self-contained /enhance runtime engine
 │   └── enc/
-│       └── SKILL.md            # Tiny /enc alias pointing to enhance/SKILL.md
+│       └── SKILL.md            # Short /enc alias pointing to enhance/SKILL.md
+├── scripts/
+│   └── detect-env.mjs          # Optional zero-dependency CLI/SDK host detector
 ├── profiles/
-│   └── model-profiles.md       # Extended model & domain reference (docs only)
+│   └── model-profiles.md       # Extended model & high-craft domain reference (docs only)
 ├── assets/
-│   └── README.md               # Guide for adding live proof screenshots
+│   ├── login-before.png        # Live proof: raw login page UI
+│   ├── login-after.png         # Live proof: /enc login page UI
+│   ├── headphones-before.jpg   # Live proof: raw headphones image
+│   ├── headphones-after.jpg    # Live proof: /enc headphones image
+│   ├── video-before.gif        # Live proof: raw single-beat video preview
+│   ├── video-after.gif         # Live proof: /enc 3-beat cinema video preview
+│   └── README.md               # Asset details
 ├── README.md
 ├── .gitignore
 └── LICENSE
@@ -463,6 +475,6 @@ enhance/
 
 ## Contributing & License
 
-Pull requests that tighten token count, improve a domain playbook, or add a verified model tweak are welcome. Keep `skills/enhance/SKILL.md` compact so runtime overhead stays low.
+Pull requests that sharpen a domain playbook, tighten token density, or add a verified model profile are welcome. Keep `skills/enhance/SKILL.md` self-contained so runtime overhead stays near zero.
 
 Released under the [MIT License](LICENSE).

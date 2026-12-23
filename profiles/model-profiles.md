@@ -1,66 +1,60 @@
-# Model Prompt Profiles & Domain Playbooks
+# Model Prompt Profiles & High-Craft Domain Playbooks
 
-> **Note:** `skills/enhance/SKILL.md` embeds the compact runtime lookup directly so `/enc` and `/enhance` run with **zero extra file reads** and minimal token cost. (`skills/enc/SKILL.md` is the tiny alias pointing to it so both slash commands appear in autocomplete menus.) Use this file as the extended reference when tuning or adding profiles.
+> **Note:** `skills/enhance/SKILL.md` embeds the complete runtime engine directly so `/enc` and `/enhance` run with **zero extra file reads** and minimal token cost. (`skills/enc/SKILL.md` is the short alias so both slash commands appear in `/` autocomplete menus.) Use this file as the extended engineering reference when tuning or adding profiles.
 
-## Text, Coding & Agentic Archetypes
+## 1. Why Generic Prompt Enhancers Fail (Mode Collapse & Small-Model Drift)
 
-### 1. Structured-Section Style
-- **Best for:** Claude (Anthropic)
-- **Format:**
-  - Group instructions under clean XML tags (`<goal>`, `<requirements>`, `<constraints>`, `<output>`).
-  - Briefly state *why* key constraints matter when it improves judgment.
-  - Keep rules explicit and unambiguous; avoid vague adjectives.
+1. **Distributional Convergence:** Expanding a 5-word prompt into 150 words of generic statistical defaults (*"modern responsive UI"*, *"clean robust error handling"*, *"cinematic lighting"*) gives the target AI zero new signal—because the model already defaults to its statistical average.
+2. **Small / Lower-Tier Model Drift:** Smaller, faster, or free-tier models (`mini`, `flash-lite`, `Haiku`, local `8B–14B` Ollama models) stream tokens immediately without silently planning or verifying edge cases.
 
-### 2. Spec-Driven Agent Style
-- **Best for:** Codex / GPT (OpenAI), Cursor, OpenCode, Replit
-- **Format:**
-  - Lead with a single sharp task statement.
-  - Use tight Markdown bullets for exact behavior, files/modules, inputs/outputs, and edge cases.
-  - End with concrete pass/fail checks or verification commands.
+`enhance` solves both with minimal tokens:
+- **High-Delta Decisions + Anti-Slop Blocks:** Every sentence locks a concrete non-default craft decision and explicitly blocks that domain's #1 AI-slop default.
+- **Cognitive Scaffold for Any Model Tier:** Complex text, coding, and agentic prompts combine **Plan-and-Solve ordered steps**, **positive constraints**, and a **2–3 item pre-output self-verification rubric** placed at the very end (recency zone) so even lower-tier models check and self-correct their draft before answering.
 
-### 3. Direct Goal-First Style
-- **Best for:** Gemini (Google), Grok (xAI), DeepSeek, Qwen / Alibaba Coder, Meta / Llama / Muse
-- **Format:**
-  - Start immediately with the concrete goal and stack/domain.
-  - List requirements in short, scannable bullets grouped by area.
-  - Specify the exact deliverable format and key edge cases.
-  - Keep nesting shallow for reasoning and open-weight/local models.
+---
 
-## Model Tuning Table
+## 2. Host & Model Packaging Table
 
-| Model / Agent | Base Archetype | Extra Tuning Hint |
+Inside chat and IDE sessions, the AI detects its own identity and tool signatures directly from system context at **0 tool calls / 0 extra tokens**. For CLI or SDK scripts, [`scripts/detect-env.mjs`](../scripts/detect-env.mjs) provides optional zero-dependency environment detection.
+
+| Host / Model | Packaging Archetype | Specific Tuning Rules |
 |---|---|---|
-| **Claude** | Structured-Section | Use concise XML tags and state the reason behind non-obvious constraints. |
-| **Codex / GPT** | Spec-Driven Agent | Include clear acceptance criteria and keep changes strictly scoped. |
-| **Cursor** | Spec-Driven Agent | Match existing repo conventions, clean edits, and minimal diff. |
-| **OpenCode** | Spec-Driven Agent | Specify exact commands to run and expected pass/fail checks. |
-| **Replit Agent** | Spec-Driven Agent | Scope edits cleanly to the app files and state clear run/preview checks. |
-| **Gemini** | Direct Goal-First | Front-load goal, core features, and output structure; keep wording crisp. |
-| **Grok (xAI)** | Direct Goal-First | Stay punchy and practical; concrete specs, no wordy framing. |
-| **DeepSeek** | Direct Goal-First | Keep instructions direct; avoid rigid roleplay or heavy nesting (especially R1). |
-| **Qwen / Alibaba Coder** | Direct Goal-First | Spell out step-by-step requirements and expected file/code structure. |
-| **Meta / Llama / Muse** | Direct Goal-First | Use plain numbered deliverables and explicit constraints; avoid deep nesting. |
-| **Universal** | Direct Goal-First | Clear goal, bulleted requirements, edge cases, and expected deliverable. |
+| **Antigravity** | Spec-Driven Agent | Goal-first engineering spec, parallelizable file-scoped steps, explicit UI/code craft tokens, surgical diff guardrails, concrete verification command, and 3-point end rubric. |
+| **Claude** *(Claude Code & Claude.ai Free/Pro)* | Structured XML | Semantic XML tags (`<goal>`, `<context>`, `<requirements>`, `<constraints>`, `<self_check>`) + brief *why* on non-obvious rules for literal Claude 4 compliance. |
+| **Codex / ChatGPT / GPT** | Spec-Driven | `# Objective` → `# Specification` (exact I/O, edge cases, boundaries) → `# Verification Rubric` (persist until all checks pass). |
+| **Cursor / Copilot / Windsurf** | Repo-Scoped Spec | Name target files/layers, match repo conventions, keep diff minimal, end with verification check. |
+| **OpenCode** | Repo-Scoped Spec | Specify exact terminal/test commands and required pass/fail output. |
+| **Replit Agent** | Repo-Scoped Spec | Scope edits cleanly to app modules and state live preview/run checks. |
+| **Gemini** *(App / CLI / API)* | Direct Goal-First | Front-load objective, grouped domain bullets, explicit edge cases and output schema, recency-zone rubric, zero preamble. |
+| **Grok (xAI)** | Direct Goal-First | Blunt, high-density concrete spec with hard numbers, constraints, and pass/fail checks. |
+| **DeepSeek** *(V3 & R1)* | Direct Goal-First | Direct goal + hard constraints + end rubric; **skip rigid persona roleplay** and deep nesting so R1 internal reasoning flows cleanly. |
+| **Qwen / Alibaba Coder** | Direct Goal-First | Numbered implementation plan, explicit file/module layout, I/O contracts, and end rubric. |
+| **Meta / Llama / Muse / Ollama** | Plan-and-Solve Flat | Flat numbered Plan-and-Solve steps, short positive rules, zero deep nesting, and a 3-item Yes/No self-verification check. |
+| **Universal** *(Fallback)* | Direct Goal-First | Clear objective, ordered high-delta requirements, anti-slop blocks, and end self-verification rubric. |
 
-## Task Domain Playbooks
+---
 
-| Domain | What to Include | Wrapper? |
-|---|---|---|
-| **Normal Q&A / Research** | Exact question, audience/depth, constraints, output format (table, steps, brief answer). | Use model style |
-| **Coding / UI** | Stack/scope, behavior, layout/design cues if UI, edge/error states, pass/fail checks. | Use model style |
-| **Agentic / Multi-step** | Concrete goal, workspace/tool scope, ordered milestones, guardrails (what not to touch), done criteria. | Use model style |
-| **Image Gen** (Flux, Midjourney, Nano Banana, DALL-E, Ideogram) | Subject + action, composition/lens, lighting/mood, style/medium, palette/aspect ratio, exclusions. | Pure descriptive prompt (no XML) |
-| **Video Gen** (Veo, Sora, Runway, Kling) | Subject + motion arc (start → action → end), camera movement, lighting/atmosphere, pacing/duration, style/audio cue. | Pure descriptive prompt (no XML) |
-| **Audio / Music / Voice** (Suno, Udio, ElevenLabs) | Genre/mood/BPM, instruments or vocal tone, structure/pacing, mix texture, duration/lyrics cue. | Pure descriptive prompt (no XML) |
+## 3. High-Craft Domain Playbooks
 
-## Token-Wasting Patterns to Strip
+| Domain | High-Delta Craft Decisions to Inject | AI-Slop Failure Modes to Block | Wrapper |
+|---|---|---|---|
+| **General Q&A / Strategy** | True underlying decision lens, scale assumptions, concrete mechanisms, second-order failure modes, quantified thresholds (*"Choose A over B when..."*), scannable layout + self-check. | Textbook Wikipedia intro definitions, vague *"it depends"* hedging without decision rules, filler transitions. | Active model style |
+| **UI / Frontend** *(Login pages, dashboards, apps)* | Tinted neutral surface ramp + 1 high-contrast accent (`>= 4.5:1`), strict `4px` spacing grid, 2 weights max (`400`/`500`) in sentence case, `tabular-nums` figures, `16px` `1.5`-stroke line icons, 1 focal product/chart moment + quiet hairline chrome (`6–10%`), plausible copy, keyboard/ARIA states, all 4 states (loading skeleton, empty, inline error/validation, populated). | Purple/blue hue gradients, neon glows/blobs, gradient headings, `ALL CAPS` tracked labels, emoji badges (`Welcome 👋`, `New ✨`), `Lorem ipsum` / `Acme` filler. | Active model style |
+| **Backend / Algorithms / Coding** | Exact signatures/types, trust-boundary input validation, concurrency/idempotency/timeout/null/rollback edge cases, minimal diff using stdlib/existing deps, runnable edge-case test or assertion + rubric. | Happy-path-only tutorial code, speculative wrappers/abstractions, silent `catch` blocks, unnecessary packages. | Active model style |
+| **Agentic / Repo Workflow** | 4 gated phases: **(1) Recon** (read callers/types/tests) → **(2) Guardrails** ("do not touch") → **(3) Surgical Edit** → **(4) Verification Proof** command. | Editing before reading callers, scope creep across unrelated files, unverified completion claims. | Active model style |
+| **Image Generation** *(Flux, Midjourney, Nano Banana, GPT-Image, Ideogram)* | Subject & micro-action, 3-plane depth (foreground → tack-sharp subject → background), camera angle + lens/aperture/optics (`85mm macro f/4`, halation, reflections), colliding light temperatures + tactile micro-textures (anodized grain, water droplets, brushed wear), film/color grade, aspect ratio. | Flat white-box cutouts, neon-magenta/cyan clichés, waxy skin, center-locked stock symmetry, watermarks, garbled text. | Pure descriptive prose (NEVER XML) |
+| **Video Generation** *(Veo 3, Sora, Runway, Kling)* | Cinema sequence: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s anchor → 2–5s action & secondary physics → 5–8s settle/reveal]` + `[Setting, Light Source & Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Speaker Dialogue]`. | Multi-axis conflicting camera moves (causes morphing), weightless drift, jump-cut chaos. | Pure descriptive prose (NEVER XML) |
+| **Audio / Music / Voice** *(Suno, Udio, ElevenLabs)* | Exact BPM + swing/pocket, frequency-separated roles (sub/bass, midrange chords/lead, top percussion/room texture), section dynamics (`[Intro]` → `[Groove]` → `[Breakdown]` → `[Outro]`), mix character; or TTS timbre, cadence, breath/pause cues, subtext, mic acoustics. | Muddy midrange clutter, flat static loops, robotic TTS cadence, abrupt cutoffs. | Pure descriptive prose (NEVER XML) |
 
-- **Filler openers:** "Please", "Could you kindly", "Act as a world-class expert", "I would like you to".
-- **Empty adjectives:** "modern", "robust", "comprehensive", "production-ready", "seamless", "high-quality".
-- **Redundant context:** re-explaining the stack, repo structure, or decisions already stated earlier in the chat.
-- **Unnecessary nesting:** deeply indented outlines or verbose XML on short queries, reasoning models (DeepSeek-R1), and local/small models.
-- **Premature clarifying loops:** asking multiple back-and-forth questions when sensible defaults already exist.
+---
 
-## Adding a New Model
+## 4. Signal-Dense Token Economics
 
-Add one row to the Model Tuning Table pointing to one of the three base archetypes plus a single tuning hint. If it should run at zero extra token cost during `/enc` or `/enhance`, add one short line to section 3 of `skills/enhance/SKILL.md`.
+- **Zero external file reads** during `/enc` or `/enhance`.
+- **Zero clarifying-question turns** before showing the 4-option confirmation gate.
+- **Strip zero-information tokens:** `"Please"`, `"Could you kindly"`, `"Act as a world-class expert"`, `"modern"`, `"robust"`, `"comprehensive"`, `"seamless"`, `"production-ready"`.
+- **Right-sized word budgets** (unless overridden by `#...#`):
+  - Quick Q&A / small fix: `45–90 words`
+  - Deep Q&A / strategy / media (Image, Video, Audio): `80–155 words`
+  - Coding feature / UI / agentic workflow: `115–220 words`
+  - Full app / system architecture: `180–280 words max`

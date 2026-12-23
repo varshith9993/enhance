@@ -1,10 +1,10 @@
 # Live Proof Assets
 
-Drop your side-by-side before/after captures into this folder using these filenames:
+Head-to-head outputs comparing raw prompts against `/enc` enhanced prompts:
 
-- `coding-before.png` — Coding output from a raw prompt (without `/enc`)
-- `coding-after.png` — Coding output from the same prompt enhanced with `/enc`
-- `image-before.png` — Image generated from a raw prompt (without `/enc`)
-- `image-after.png` — Image generated from the same prompt enhanced with `/enc`
-
-Once the images are added here, uncomment the screenshot gallery block in the **Live Proof** section of the root `README.md`.
+- `login-before.png` — UI output from raw prompt `"build a login page"`
+- `login-after.png` — UI output from `"build a login page /enc"` (reusing chat context for an edge deployment app)
+- `headphones-before.jpg` — Image generated from raw prompt `"product photo of wireless headphones"`
+- `headphones-after.jpg` — Image generated from `"product photo of wireless headphones /enc"`
+- `video-before.gif` — Unguided single-beat motion preview from raw prompt `"espresso pouring into a cup"`
+- `video-after.gif` — 3-beat cinema motion progression (`0–2s` → `2–5s` → `5–8s`) from `"espresso pouring into a cup /enc"`

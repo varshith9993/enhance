@@ -31,12 +31,13 @@ On `/enc` or `/enhance` (identical), pause before executing the task and run the
 
 ## 3. Model Style (text/coding/agentic only; skip wrappers for media)
 Auto-detect from context; never ask (fallback: `Universal`).
-- **Claude:** XML (`<goal>`, `<requirements>`, `<constraints>`, `<output>`); briefly state *why* for key constraints.
+- **Claude:** XML (`<goal>`, `<requirements>`, `<constraints>`, `<output>`); state *why* for key constraints.
 - **Codex / GPT:** 1-line goal, exact I/O and scope bullets, pass/fail checks.
-- **Cursor / OpenCode:** repo-scoped spec, target files/conventions, minimal diff, verify commands.
+- **Cursor / OpenCode / Replit:** repo-scoped spec, target files/conventions, minimal diff, verify commands.
 - **Gemini:** goal-first, grouped bullets, output format, edge cases, no preamble.
 - **Grok (xAI):** direct, punchy concrete spec.
-- **Qwen:** step-by-step requirements and file/output structure.
+- **DeepSeek:** direct goal and requirements; skip rigid roleplay or heavy nesting.
+- **Qwen / Alibaba Coder:** step-by-step requirements and file/output structure.
 - **Meta / Llama / Muse:** plain numbered deliverables; shallow nesting.
 - **Universal:** goal, bulleted requirements, edge cases, deliverable.
 

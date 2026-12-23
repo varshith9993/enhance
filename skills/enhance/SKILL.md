@@ -53,10 +53,10 @@ Auto-detect active host/model from system context and tool signatures (`0` tool 
 Use the host's native question tool (`ask_question`, `AskUserQuestion`) when available—never print the prompt above it.
 - **Header:** `Use this enhanced prompt? (Enhanced for: <Model> · <Domain>)` + `(Rule: <summary>)` if `#...#` applied.
 - **Body:** the clean enhanced prompt.
-- **Options (4 total):**
-  1. `Yes, allow` — execute enhanced prompt (or output clean copy-paste text if host lacks media gen).
+- **Options (4 total, option 1 pre-selected/recommended by default):**
+  1. `(Recommended) Yes, allow` — default selection (set as default/pre-selected when the host question tool supports it); execute enhanced prompt (or output clean copy-paste text if host lacks media gen).
   2. `No (use original prompt)` — execute original without `/enc` or `#...#`.
   3. `Retry enhancement` — pivot to a distinct creative/architectural angle (same budget and rules) and ask again.
   4. `User's message` — run user's edited prompt. *(If host adds `Other` automatically, pass only 1–3.)*
 
-Without a question tool, print the card and numbered 1–4 options, then wait.
+Without a question tool, print the card and numbered 1–4 options (marking `1` as default), then wait.

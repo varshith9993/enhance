@@ -35,14 +35,12 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 ---
 
-### 3. Video Generation — `"espresso pouring into a cup"`
+### 3. Coded Animation — `"build a solar system orbit animation"`
 
-*(Animated 3-beat shot progression preview comparing an unguided raw prompt against `/enc`'s Veo 3 / Sora cinema shot grammar.)*
-
-| Without `/enc` (Raw Prompt) | With `/enc` (Time-Coded Veo 3 / Sora Playbook) |
+| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta Motion & Physics Playbook) |
 |---|---|
-| ![Video without /enc](assets/video-before.gif) | ![Video with /enc](assets/video-after.gif) |
-| Single flat daylight kitchen angle on a white mug, static framing, no beat progression, no audio direction. | **Single physical `100mm f/2.8` macro rig push across 3 beats:** `0–2s` low-angle brass bottomless basket beading amber droplets in `2800K` backlit steam → `2–5s` twin tiger-striped crema ribbons swirling into a double-wall glass on dark walnut → `5–8s` rim settle + synced rotary-pump & pour foley cue. |
+| ![Solar system orbit without /enc](assets/video-before.gif) | ![Solar system orbit with /enc](assets/video-after.gif) |
+| Flat 2D black canvas, plain yellow circle, 3 flat circular wireframes, 3 flat colored dots moving at stiff constant linear speed, no depth, no trails, plain Arial label. | **Exact same solar orbit concept—upgraded:** deep `#080A0F` starfield, breathing layered solar corona, 3 tilted 3D-projected elliptical tracks with front/back depth sorting, Keplerian speed variation (`e=0.18`), 14-step decaying orbital trails, Earth + orbiting Moon, ringed Saturn, and `tabular-nums` telemetry. |
 
 ---
 
@@ -317,17 +315,24 @@ Enhanced prompt (pure descriptive prose—never XML):
 Three-quarter low-angle macro hero shot of matte anodized gunmetal over-ear wireless headphones resting at an angle on wet split-face black basalt stone, fine water droplets clinging to the machined aluminum yoke and micro-perforated stainless acoustic grille, memory-foam lambskin earcup catching a crisp warm 3200K bronze rim light from camera-left against a cool slate ambient fill, subtle wisp of mist drifting across the stone foreground for 3-plane depth, shot on medium-format 85mm macro at f/4, tack-sharp knurled volume dial texture with creamy dark falloff behind, editorial industrial-design campaign color grade, 16:9 composition, no floating white-background cutout, no fake neon gamer RGB glow, no text or watermarks.
 ```
 
-### 3. Video Generation — Espresso Shot (Produces Proof #3 Above)
+### 3. Coded Animation & Video — Solar Orbit Spec (Produces Proof #3 Above)
 
 Raw input:
 ```text
-espresso pouring into a cup /enc
+build a solar system orbit animation /enc
 ```
 
-Enhanced prompt (Veo 3 / Sora cinema formula: Camera Rig → 3 Time-Coded Beats → Lighting → Audio):
-```text
-Continuous 8-second macro cinema shot using one slow vertical dolly-and-push rig on a 100mm f/2.8 macro lens. 0–2s: start low angled slightly up at a polished brass bottomless portafilter as the first thick amber-and-mahogany tiger-striped espresso droplets bead across the steel basket holes in backlit steam. 2–5s: smoothly boom down and push toward a clear double-wall glass on a dark walnut bar as twin viscous streams coalesce into swirling golden-brown crema ribbons. 5–8s: settle at rim level as micro-foam crowns the glass and delicate steam curls through a warm 2800K side sunbeam against deep charcoal cafe bokeh. Audio: low rotary-pump hum tapering off at 5s, thick syrupy espresso stream splash, subtle crema fizz, soft porcelain spoon clink. Zero jump cuts, zero multi-axis camera morphing, no watermarks.
+Enhanced prompt (for coded Canvas / WebGL / SVG motion):
+```markdown
+Goal: Build a seamless looping 60fps coded solar system orbital animation on a `#080A0F` deep-space canvas with a subtle coordinate grid and twinkling starfield.
+- 3D projection & physics: tilt 3 elliptical orbital tracks (`-0.10 rad`) with first-order Keplerian angular speed (`e = 0.18`), front/back depth sorting relative to the sun, and depth-scaled planet radii.
+- Celestial craft: layered breathing solar corona (`#F59E0B` → `#FBBF24` → `#FFF7D6` core), Mercury, Earth with a live orbiting Moon, and ringed Saturn—each with a 14-step decaying luminous orbital trail, soft atmospheric halo, and sun-facing specular highlight.
+- Quiet chrome HUD: sentence-case top bar (`Solar orbital mechanics`) with right-aligned `tabular-nums` telemetry (`phase · Kepler e=0.18 · 60 fps`) and a bottom-left legend.
+- Anti-slop blocks: zero flat 2D circular rings, zero stiff constant-velocity dots, zero plain unstyled Arial labels.
+Self-check before finalizing: verify seamless loop continuity (`t=0` matches `t=1`) and front/back occlusion around the sun.
 ```
+
+*(For AI video generators like Veo 3, Sora, Runway, and Kling, `/enc` switches automatically to pure director prose: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s → 2–5s → 5–8s]` + `[Setting & Light Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Dialogue]`.)*
 
 ### 4. General Q&A — Security Decision (Produces Proof #4 Above)
 
@@ -465,8 +470,8 @@ enhance/
 │   ├── login-after.png         # Live proof: /enc login page UI
 │   ├── headphones-before.jpg   # Live proof: raw headphones image
 │   ├── headphones-after.jpg    # Live proof: /enc headphones image
-│   ├── video-before.gif        # Live proof: raw single-beat video preview
-│   ├── video-after.gif         # Live proof: /enc 3-beat cinema video preview
+│   ├── video-before.gif        # Live proof: raw 2D solar orbit animation
+│   ├── video-after.gif         # Live proof: /enc 3D Keplerian solar orbit animation
 │   └── README.md               # Asset details
 ├── README.md
 ├── .gitignore

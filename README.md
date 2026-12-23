@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Type: Zero-Code Skill](https://img.shields.io/badge/Type-Zero--Code%20Skill-green.svg)](skills/enhance/SKILL.md)
-[![Models: Multi-AI](https://img.shields.io/badge/Models-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20DeepSeek%20%7C%20More-orange.svg)](#supported-models--domains)
+[![Models: Multi-AI](https://img.shields.io/badge/Models-Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Antigravity%20%7C%20Grok%20%7C%20More-orange.svg)](#supported-models--domains)
 [![Token Overhead: Ultra-Low](https://img.shields.io/badge/Token%20Overhead-Ultra--Low-purple.svg)](#token-optimization)
 
 A lightweight, zero-code AI skill that upgrades rough prompts right inside your active chat before your AI runs them.

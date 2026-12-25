@@ -1,6 +1,6 @@
 # Model Prompt Profiles & High-Craft Domain Playbooks
 
-> **Note:** `skills/enhance/SKILL.md` embeds the complete runtime engine directly so `/enc` and `/enhance` run with **zero extra file reads** and minimal token cost. (`skills/enc/SKILL.md` is the short alias so both slash commands appear in `/` autocomplete menus.) Use this file as the extended engineering reference when tuning or adding profiles.
+> **Note:** Both `skills/enhance/SKILL.md` and `skills/enc/SKILL.md` embed the complete self-contained runtime engine directly so `/enc` and `/enhance` run in **1 single pass with zero extra file reads** and minimal token cost. They also perform **Two-Axis AI Detection** (combining the active IDE/agent harness—such as Antigravity, Qoder, Cursor, or Claude Code—with the underlying model family's native prompt structure, such as Claude XML, GPT `# Specification`, Gemini Goal-First, or Llama flat Plan-and-Solve). Use this file as the extended engineering reference when tuning or adding profiles.
 
 ## 1. Why Generic Prompt Enhancers Fail (Mode Collapse & Small-Model Drift)
 
@@ -27,7 +27,7 @@ Inside chat and IDE sessions, the AI detects its own identity and tool signature
 | **Replit Agent** | Repo-Scoped Spec | Scope edits cleanly to app modules and state live preview/run checks. |
 | **Gemini** *(App / CLI / API)* | Direct Goal-First | Front-load objective, grouped domain bullets, explicit edge cases and output schema, recency-zone rubric, zero preamble. |
 | **Grok (xAI)** | Direct Goal-First | Blunt, high-density concrete spec with hard numbers, constraints, and pass/fail checks. |
-| **DeepSeek** *(V3 & R1)* | Direct Goal-First | Direct goal + hard constraints + end rubric; **skip rigid persona roleplay** and deep nesting so R1 internal reasoning flows cleanly. |
+| **Qoder** | Repo-Scoped Spec | Target files/layers, explicit change boundaries, minimal diff, and concrete verification commands. |
 | **Qwen / Alibaba Coder** | Direct Goal-First | Numbered implementation plan, explicit file/module layout, I/O contracts, and end rubric. |
 | **Meta / Llama / Muse / Ollama** | Plan-and-Solve Flat | Flat numbered Plan-and-Solve steps, short positive rules, zero deep nesting, and a 3-item Yes/No self-verification check. |
 | **Universal** *(Fallback)* | Direct Goal-First | Clear objective, ordered high-delta requirements, anti-slop blocks, and end self-verification rubric. |
@@ -38,12 +38,12 @@ Inside chat and IDE sessions, the AI detects its own identity and tool signature
 
 | Domain | High-Delta Craft Decisions to Inject | AI-Slop Failure Modes to Block | Wrapper |
 |---|---|---|---|
-| **General Q&A / Strategy** | True underlying decision lens, scale assumptions, concrete mechanisms, second-order failure modes, quantified thresholds (*"Choose A over B when..."*), scannable layout + self-check. | Textbook Wikipedia intro definitions, vague *"it depends"* hedging without decision rules, filler transitions. | Active model style |
+| **General Q&A / Strategy** | Conversation-grounded lens, clean/precise/detailed explanations, concrete mechanisms, second-order failure modes, quantified thresholds (*"Choose A over B when..."*), scannable layout + self-check. | Textbook Wikipedia intro definitions, vague *"it depends"* hedging without decision rules, filler transitions. | Active model style |
 | **UI / Frontend** *(Login pages, dashboards, apps)* | Tinted neutral surface ramp + 1 high-contrast accent (`>= 4.5:1`), strict `4px` spacing grid, 2 weights max (`400`/`500`) in sentence case, `tabular-nums` figures, `16px` `1.5`-stroke line icons, 1 focal product/chart moment + quiet hairline chrome (`6–10%`), plausible copy, keyboard/ARIA states, all 4 states (loading skeleton, empty, inline error/validation, populated). | Purple/blue hue gradients, neon glows/blobs, gradient headings, `ALL CAPS` tracked labels, emoji badges (`Welcome 👋`, `New ✨`), `Lorem ipsum` / `Acme` filler. | Active model style |
-| **Backend / Algorithms / Coding** | Exact signatures/types, trust-boundary input validation, concurrency/idempotency/timeout/null/rollback edge cases, minimal diff using stdlib/existing deps, runnable edge-case test or assertion + rubric. | Happy-path-only tutorial code, speculative wrappers/abstractions, silent `catch` blocks, unnecessary packages. | Active model style |
+| **Backend / Algorithms / Coding** | Optimal time/space complexity (avoid needless O(n²), N+1 queries, redundant loops), exact signatures/types, trust-boundary input validation, concurrency/idempotency/timeout/null/rollback edge cases, minimal diff using stdlib/existing deps, runnable edge-case test or assertion + rubric. | Happy-path-only tutorial code, naive brute-force defaults, speculative wrappers/abstractions, silent `catch` blocks, unnecessary packages. | Active model style |
 | **Agentic / Repo Workflow** | 4 gated phases: **(1) Recon** (read callers/types/tests) → **(2) Guardrails** ("do not touch") → **(3) Surgical Edit** → **(4) Verification Proof** command. | Editing before reading callers, scope creep across unrelated files, unverified completion claims. | Active model style |
-| **Image Generation** *(Flux, Midjourney, Nano Banana, GPT-Image, Ideogram)* | Subject & micro-action, 3-plane depth (foreground → tack-sharp subject → background), camera angle + lens/aperture/optics (`85mm macro f/4`, halation, reflections), colliding light temperatures + tactile micro-textures (anodized grain, water droplets, brushed wear), film/color grade, aspect ratio. | Flat white-box cutouts, neon-magenta/cyan clichés, waxy skin, center-locked stock symmetry, watermarks, garbled text. | Pure descriptive prose (NEVER XML) |
-| **Video Generation** *(Veo 3, Sora, Runway, Kling)* | Cinema sequence: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s anchor → 2–5s action & secondary physics → 5–8s settle/reveal]` + `[Setting, Light Source & Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Speaker Dialogue]`. | Multi-axis conflicting camera moves (causes morphing), weightless drift, jump-cut chaos. | Pure descriptive prose (NEVER XML) |
+| **Image Generation** *(Flux, Midjourney, Nano Banana, GPT-Image, Ideogram)* | Striking, editorial-grade impact: subject & micro-action, 3-plane depth (foreground → tack-sharp subject → background), camera angle + lens/aperture/optics (`85mm macro f/4`, halation, reflections), colliding light temperatures + tactile micro-textures (anodized grain, water droplets, brushed wear), film/color grade, aspect ratio. | Flat white-box cutouts, neon-magenta/cyan clichés, waxy skin, flat/basic stock symmetry, watermarks, garbled text. | Pure descriptive prose (NEVER XML) |
+| **Video & Coded Animation** *(3D Canvas/WebGL/Three.js; Veo 3, Sora, Runway, Kling)* | **Coded:** default to **3D** (camera orbit/zoom, depth sorting, directional lighting, `devicePixelRatio` resize, clamped `dt`); fall back to 2D only if infeasible/excluded. **AI video:** `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s anchor → 2–5s action & secondary physics → 5–8s settle/reveal]` + `[Setting, Light Source & Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Speaker Dialogue]`. | Flat 2D circles, multi-axis conflicting camera moves (causes morphing), weightless drift, jump-cut chaos. | Pure descriptive prose for AI video (NEVER XML) |
 | **Audio / Music / Voice** *(Suno, Udio, ElevenLabs)* | Exact BPM + swing/pocket, frequency-separated roles (sub/bass, midrange chords/lead, top percussion/room texture), section dynamics (`[Intro]` → `[Groove]` → `[Breakdown]` → `[Outro]`), mix character; or TTS timbre, cadence, breath/pause cues, subtext, mic acoustics. | Muddy midrange clutter, flat static loops, robotic TTS cadence, abrupt cutoffs. | Pure descriptive prose (NEVER XML) |
 
 ---
@@ -54,7 +54,7 @@ Inside chat and IDE sessions, the AI detects its own identity and tool signature
 - **Zero clarifying-question turns** before showing the 4-option confirmation gate.
 - **Strip zero-information tokens:** `"Please"`, `"Could you kindly"`, `"Act as a world-class expert"`, `"modern"`, `"robust"`, `"comprehensive"`, `"seamless"`, `"production-ready"`.
 - **Right-sized word budgets** (unless overridden by `#...#`):
-  - Quick Q&A / small fix: `45–90 words`
-  - Deep Q&A / strategy / media (Image, Video, Audio): `80–155 words`
-  - Coding feature / UI / agentic workflow: `115–220 words`
-  - Full app / system architecture: `180–280 words max`
+  - Quick Q&A / small fix: `45–85 words`
+  - Deep Q&A / strategy / media (Image, Video, Audio): `80–150 words`
+  - Coding feature / UI / agentic workflow: `110–210 words`
+  - Full app / system architecture: `180–260 words max`

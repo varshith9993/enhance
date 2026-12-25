@@ -2,70 +2,27 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Type: Zero-Code Skill](https://img.shields.io/badge/Type-Zero--Code%20Skill-green.svg)](skills/enhance/SKILL.md)
-[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20More-orange.svg)](#supported-models--host-detection)
+[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Qoder%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20More-orange.svg)](#supported-models--host-detection)
 [![Token Overhead: Ultra-Low](https://img.shields.io/badge/Token%20Overhead-Ultra--Low-purple.svg)](#token-optimization)
 
-A high-craft, zero-code AI skill that upgrades rough prompts into model-native specifications right inside your active chat—lifting even free, `mini`, or local `8B` models to frontier-grade output.
+A high-craft, zero-code AI skill that upgrades rough prompts right inside your active chat using **your past conversation context**, lifting even free, `mini`, or local `8B` models to frontier-grade output.
 
-Both **`/enc`** and **`/enhance`** ship as separate skill entries, so **both appear in your `/` autocomplete menu** and run the exact same workflow. Your own AI harvests context from the conversation you are already in, locks in concrete engineering/design/directorial decisions instead of generic filler, packages the prompt for its own model family, and asks permission with **4 options** before executing anything.
+Both **`/enc`** and **`/enhance`** ship as separate skill entries, so **both appear in your `/` autocomplete menu** and run the exact same workflow. Your own AI reads your earlier messages in the session, locks in concrete engineering/design/directorial decisions instead of generic filler, packages the prompt for its own model family, and asks permission with **4 options** before executing anything.
 
 Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strategy**, **agentic repo workflows**, **image generation**, **video generation**, and **audio/music/voice**.
 
 ---
 
-## Live Before vs. After Proof (4 Domains)
-
-### 1. Coding & UI Generation — `"build a login page"`
-
-*(Real HTML pages generated from `"build a login page"` without `/enc` vs. with `/enc`. Click the live links below to inspect both in your browser.)*
-
-| Without `/enc` (Raw Prompt) | With `/enc` (Enhanced Prompt → Lumio Login) |
-|---|---|
-| ![Login page without /enc](assets/login-before.png) | ![Login page with /enc](assets/login-after.png) |
-| [**▶ Open Live Raw Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-without-enc.html) · [View HTML](demos/login-without-enc.html) | [**▶ Open Live Lumio `/enc` Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-with-enc.html) · [View HTML](demos/login-with-enc.html) |
-| Plain 350px white box on a basic gradient, Arial font, two bare inputs, `alert("Login button clicked!")`, no password toggle, no Remember me, no Forgot password, no OAuth, no loading or inline feedback, not responsive. | Full split-screen **Lumio** layout (`DM Sans` + `Manrope`), branded hero panel with animated orbit, `SHOW/HIDE` password toggle, `minlength="8"` validation, Remember me + Forgot password, disabled loading state (`"Please wait..."`), accessible `role="status"` inline feedback, Google OAuth button, and mobile breakpoints. |
-
----
-
-### 2. Image Generation — `"product photo of wireless headphones"`
-
-| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta Image Playbook) |
-|---|---|
-| ![Headphones without /enc](assets/headphones-before.jpg) | ![Headphones with /enc](assets/headphones-after.jpg) |
-| Center-locked stock catalog render on a plain gray block, flat uniform lighting, generic plastic shell. | Low-angle `85mm f/4` macro on wet split-face black basalt, water droplets beading on anodized gunmetal and micro-perforated acoustic grille, `3200K` bronze rim light against cool slate fill, subtle foreground mist for 3-plane depth. |
-
----
-
-### 3. Interactive Coded Animation (2D vs. 3D) — `"create a code for animation of solar system of all planets with its moons revolving around sun."`
-
-*(Real single-file HTML animations generated from the same request without `/enc` vs. with `/enc`. Click the live links to drag, orbit, and zoom both in your browser.)*
-
-| Without `/enc` (Flat 2D CSS Orbits) | With `/enc` (Interactive 3D Canvas Simulation) |
-|---|---|
-| ![2D Solar System without /enc](assets/video-before.gif) | ![3D Solar System with /enc](assets/video-after.gif) |
-| [**▶ Launch Live 2D Demo**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) · [View 2D Code](demos/solar-2d-without-enc.html) | [**▶ Launch Live 3D Demo (Drag & Zoom)**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html) · [View 3D Code](demos/solar-3d-with-enc.html) |
-| Flat top-down 2D CSS circles, fixed camera angle (no 3D tilt or drag-to-orbit), simple flat ring on Saturn, basic scale zoom, no hover telemetry, no asteroid belt, no orbit/label toggles. | **Full 3D perspective Canvas engine:** drag-to-orbit yaw/pitch camera, scroll zoom, 340-star 3D celestial sphere, 200-rock 3D asteroid belt, tilted 3D planetary & moon orbits (including retrograde Triton), back/front occluding Saturn & Uranus rings, Sun-facing directional shading, hover tooltips (AU distance, orbital period, moons), `Space` to pause, orbit/label toggles, and `devicePixelRatio` resize handling. |
-
----
-
-### 4. General Question Answering — `"is storing JWT in localStorage safe?"`
-
- Even on a fast `mini` or free-tier model, `/enc` eliminates textbook fluff and forces concrete mechanisms, thresholds, and self-verification:
-
-| Without `/enc` (Typical Raw Answer) | With `/enc` (Enhanced Prompt → Resulting Answer) |
-|---|---|
-| *"JSON Web Tokens (JWT) are an open industry standard (RFC 7519) used for securely transmitting information between parties as a JSON object. Storing JWTs in `localStorage` is convenient across page reloads, though it has pros and cons regarding XSS and CSRF. Depending on your specific security requirements, you may want to consider cookies or other approaches..."* <br><br>*(160+ words of Wikipedia definitions and "it depends" hedging—no concrete architecture decision.)* | **Verdict:** Unsafe for any app rendering untrusted user content, third-party analytics/chat scripts, or rich Markdown—**one XSS payload (`localStorage.getItem`) silently exfiltrates every active token.**<br><br>**Architecture rule by stack:**<br>1. **Same-site web app / SSR:** Store session or refresh token in `Set-Cookie: HttpOnly; Secure; SameSite=Lax; Path=/api/auth` (blocks JS read completely) + verify `Origin`/CSRF header on state-changing routes.<br>2. **SPA + separate API domain:** Keep short-lived access JWT (`<= 10 min`) **in JS memory only** (closure/store variable, never `localStorage`), paired with an `HttpOnly` rotating refresh-token cookie.<br>3. **Only acceptable `localStorage` case:** Throwaway local prototypes with zero third-party scripts, strict CSP (`script-src 'self'`), and no sensitive user/billing data. |
-
----
-
 ## Table of Contents
 
-- [How `enhance` Lifts Even Small Models to Frontier Quality](#how-enhance-lifts-even-small-models-to-frontier-quality)
 - [Installation (Every Tool & OS)](#installation-every-tool--os)
+- [Why Conversation-Aware Enhancement Beats Other Enhancers](#why-conversation-aware-enhancement-beats-other-enhancers)
+- [Live Before vs. After Proof (4 Domains)](#live-before-vs-after-proof-4-domains)
+- [How `enhance` Compares](#how-enhance-compares)
+- [How `enhance` Lifts Even Small Models to Frontier Quality](#how-enhance-lifts-even-small-models-to-frontier-quality)
 - [Usage](#usage)
 - [Exact Enhanced Prompts Behind All 7 Playbooks](#exact-enhanced-prompts-behind-all-7-playbooks)
 - [Token Optimization](#token-optimization)
-- [How `enhance` Compares](#how-enhance-compares)
 - [Supported Models & Host Detection](#supported-models--host-detection)
 - [Proof: Research, Official Docs & Videos](#proof-research-official-docs--videos)
 - [Repository Layout](#repository-layout)
@@ -73,33 +30,18 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 ---
 
-## How `enhance` Lifts Even Small Models to Frontier Quality
-
-Most prompt rewriters turn a 5-word request into 150 words of **statistical defaults** (*"build a modern, clean, responsive UI with robust error handling"*). Because AI models already default to their statistical average, repeating defaults wastes tokens and produces the exact same output.
-
-Smaller, faster, or free-tier models (`mini`, `flash-lite`, `Haiku`, local `8B–14B` Ollama models) also fail for a second reason: they stream tokens immediately without decomposing sub-steps or checking edge cases.
-
-`enhance` fixes both in ~100–200 high-density words:
-
-1. **High-Delta Craft Decisions + Anti-Slop Blocks:** Every line commits to a specific architectural, visual, analytical, or optical choice the raw prompt left open, and explicitly blocks that domain's #1 AI-slop failure mode.
-2. **Plan-and-Solve Ordering:** Complex coding, Q&A, and agentic requests are sequenced into ordered steps so lower-tier models never drop middle constraints.
-3. **Recency-Zone Self-Verification Rubric:** Text, coding, and agentic prompts end with a 2–3 item binary self-check (*"Before finalizing, verify..."*) right where transformer attention is strongest, forcing smaller models to catch missing edge cases before replying.
-4. **Session & IDE Context Harvesting (`0` extra turns):** Reuses your current conversation, active open files, tech stack, and design tokens automatically without interrogating you with clarifying questions.
-
----
-
 ## Installation (Every Tool & OS)
 
 ### Option 1: Zero-Command Install — Just Ask Your AI (Mobile & Desktop)
 
-The fastest way—works right inside **Antigravity**, **Grok (Mobile & Web)**, **ChatGPT (Mobile & Web)**, **Claude Code**, **Cursor**, **Codex**, and **OpenCode**. Copy and paste this single prompt into your AI chat:
+The fastest way—works right inside **Antigravity**, **Qoder**, **Grok (Mobile & Web)**, **ChatGPT (Mobile & Web)**, **Claude Code**, **Cursor**, **Codex**, and **OpenCode**. Copy and paste this single prompt into your AI chat:
 
 ```text
 Download and install the varshith9993/enhance GitHub skill (both skills/enhance and skills/enc) so I can use /enc and /enhance in my prompts.
 ```
 
 What happens automatically:
-- **Antigravity / Claude Code / Cursor / Codex / OpenCode:** clones `varshith9993/enhance` and installs both `enhance` and `enc` into your global skills folder. **Close and reopen the app** so both appear in the `/` menu.
+- **Antigravity / Qoder / Claude Code / Cursor / Codex / OpenCode:** clones `varshith9993/enhance` and installs both `enhance` and `enc` into your global skills folder. **Close and reopen the app** so both appear in the `/` menu.
 - **Grok (Mobile & Web):** installs both `enhance` and `enc` directly into its persistent `~/.grok/skills/` directory.
 - **ChatGPT (Mobile & Web) / Gemini Web / Claude.ai:** fetches `skills/enhance/SKILL.md` live from GitHub and activates `/enc` and `/enhance` in your chat. *(To keep it permanent across every new chat, paste `skills/enhance/SKILL.md` into Custom Instructions / Personal Preferences / Gems below.)*
 
@@ -122,7 +64,7 @@ npx skills add varshith9993/enhance --all --yes
 
 ---
 
-### Direct Global Install (Antigravity, Claude Code, Cursor, Codex, OpenCode, Gemini CLI)
+### Direct Global Install (Antigravity, Qoder, Claude Code, Cursor, Codex, OpenCode, Gemini CLI)
 
 Each command installs **both** `enhance/` and `enc/` into the exact global folder that tool scans and overwrites any older copy cleanly.
 
@@ -136,6 +78,18 @@ $t="$env:TEMP\enhance-skill"; Remove-Item $t -Recurse -Force -EA 0; git clone --
 **macOS / Linux:**
 ```bash
 t="$(mktemp -d)" && git clone --depth 1 https://github.com/varshith9993/enhance.git "$t" && d="$HOME/.gemini/config/skills" && mkdir -p "$d" && rm -rf "$d/enhance" "$d/enc" && cp -r "$t/skills/enhance" "$t/skills/enc" "$d/" && rm -rf "$t"
+```
+
+#### Qoder (`~/.qoder/skills/`)
+
+**Windows (PowerShell):**
+```powershell
+$t="$env:TEMP\enhance-skill"; Remove-Item $t -Recurse -Force -EA 0; git clone --depth 1 https://github.com/varshith9993/enhance.git $t; $d="$HOME\.qoder\skills"; New-Item -ItemType Directory -Force $d | Out-Null; Remove-Item "$d\enhance","$d\enc" -Recurse -Force -EA 0; Copy-Item "$t\skills\enhance","$t\skills\enc" $d -Recurse -Force; Remove-Item $t -Recurse -Force
+```
+
+**macOS / Linux:**
+```bash
+t="$(mktemp -d)" && git clone --depth 1 https://github.com/varshith9993/enhance.git "$t" && d="$HOME/.qoder/skills" && mkdir -p "$d" && rm -rf "$d/enhance" "$d/enc" && cp -r "$t/skills/enhance" "$t/skills/enc" "$d/" && rm -rf "$t"
 ```
 
 #### Claude Code (`~/.claude/skills/`)
@@ -214,7 +168,6 @@ Load [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) once on any web platfo
 | **Grok (xAI — Mobile & Web)** | Send the zero-command install prompt above (`Download and install the varshith9993/enhance GitHub skill...`)—Grok installs both `enhance` and `enc` into `~/.grok/skills/` persistently. Or paste `skills/enhance/SKILL.md` into Custom Instructions. |
 | **Meta AI / Muse** | Paste `skills/enhance/SKILL.md` at the start of a chat or saved instructions slot. |
 | **Qwen Chat / Alibaba Coder** | Paste `skills/enhance/SKILL.md` into **Custom Roles** / system instructions. |
-| **DeepSeek** | Standard chat (V3): paste into system/custom instructions. Reasoning model (R1): paste directly in your first user message instead of a rigid system prompt. |
 | **Replit Agent** | Paste `skills/enhance/SKILL.md` into **Workspace Settings → Agent Customization → Custom Instructions** (or `replit.md`). |
 
 ---
@@ -235,14 +188,111 @@ ollama create my-enhancer -f ./Modelfile
 ollama run my-enhancer
 ```
 
-**Any SDK / API (OpenAI, Anthropic, Gemini, DeepSeek, Qwen, Grok, Meta/Llama):**
-Pass `skills/enhance/SKILL.md` in the `system` message (or prepend to the first user message for DeepSeek-R1), and optionally use `node scripts/detect-env.mjs --json` to detect the active local host environment:
+**Any SDK / API (OpenAI, Anthropic, Gemini, Qoder, Qwen, Grok, Meta/Llama):**
+Pass `skills/enhance/SKILL.md` in the `system` message, and optionally use `node scripts/detect-env.mjs --json` to detect the active local host environment:
 ```json
 [
   { "role": "system", "content": "<contents of skills/enhance/SKILL.md>" },
   { "role": "user", "content": "build a login page /enc" }
 ]
 ```
+
+---
+
+## Why Conversation-Aware Enhancement Beats Other Enhancers
+
+External prompt-enhancer websites, browser popups, and stateless CLI rewriters only see the **one line you just typed**. They have zero idea what stack you chose 5 messages ago, which file you are editing, or what bug you already ruled out.
+
+Because `varshith9993/enhance` runs **directly inside your active AI session**, it reads your past conversation automatically at **0 extra tokens and 0 clarifying questions**—turning a 6-word follow-up into a surgical, project-accurate specification.
+
+### Concrete Multi-Turn Proof
+
+Suppose earlier in your chat you set up a **Next.js App Router** project with **Tailwind CSS**, **Lucide icons**, and `components/Navbar.tsx`. On Turn 3 you simply type:
+
+```text
+add a dark mode toggle to the navbar /enc
+```
+
+| Stateless / External Prompt Enhancer | `varshith9993/enhance` (Past-Conversation Aware) |
+|---|---|
+| Does not know your framework, styling setup, or file path. Outputs generic boilerplate (*"Create a toggle button using HTML/CSS variables and JavaScript `classList.toggle`..."*). | Sees your earlier turns automatically. Targets `components/Navbar.tsx` using **Next.js App Router + Tailwind `dark:` class + `next-themes` + Lucide `Sun`/`Moon` `16px` icons**, prevents SSR hydration flash, and preserves your existing navbar layout. |
+| Forces you to copy-paste back into your IDE and spend **2–3 extra correction turns** fixing framework mismatches. | Runs in place with 1 click (`Yes, allow`) and lands the right edit on the **first pass**. |
+
+---
+
+## Live Before vs. After Proof (4 Domains)
+
+### 1. Coding & UI Generation — `"build a login page"`
+
+*(Real HTML pages generated from `"build a login page"` without `/enc` vs. with `/enc`. Click the live links below to inspect both in your browser.)*
+
+| Without `/enc` (Raw Prompt) | With `/enc` (Enhanced Prompt → Lumio Login) |
+|---|---|
+| ![Login page without /enc](assets/login-before.png) | ![Login page with /enc](assets/login-after.png) |
+| [**▶ Open Live Raw Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-without-enc.html) · [View HTML](demos/login-without-enc.html) | [**▶ Open Live Lumio `/enc` Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-with-enc.html) · [View HTML](demos/login-with-enc.html) |
+| Plain 350px white box on a basic gradient, Arial font, two bare inputs, `alert("Login button clicked!")`, no password toggle, no Remember me, no Forgot password, no OAuth, no loading or inline feedback, not responsive. | Full split-screen **Lumio** layout (`DM Sans` + `Manrope`), branded hero panel with animated orbit, `SHOW/HIDE` password toggle, `minlength="8"` validation, Remember me + Forgot password, disabled loading state (`"Please wait..."`), accessible `role="status"` inline feedback, Google OAuth button, and mobile breakpoints. |
+
+---
+
+### 2. Image Generation — `"product photo of wireless headphones"`
+
+| Without `/enc` (Raw Prompt) | With `/enc` (High-Delta Image Playbook) |
+|---|---|
+| ![Headphones without /enc](assets/headphones-before.jpg) | ![Headphones with /enc](assets/headphones-after.jpg) |
+| Center-locked stock catalog render on a plain gray block, flat uniform lighting, generic plastic shell. | Low-angle `85mm f/4` macro on wet split-face black basalt, water droplets beading on anodized gunmetal and micro-perforated acoustic grille, `3200K` bronze rim light against cool slate fill, subtle foreground mist for 3-plane depth. |
+
+---
+
+### 3. Interactive Coded Animation (2D vs. 3D) — `"create a code for animation of solar system of all planets with its moons revolving around sun."`
+
+*(Real single-file HTML animations generated from the same request without `/enc` vs. with `/enc`. Click the live links to drag, orbit, and zoom both in your browser.)*
+
+| Without `/enc` (Flat 2D CSS Orbits) | With `/enc` (Interactive 3D Canvas Simulation) |
+|---|---|
+| ![2D Solar System without /enc](assets/video-before.gif) | ![3D Solar System with /enc](assets/video-after.gif) |
+| [**▶ Launch Live 2D Demo**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) · [View 2D Code](demos/solar-2d-without-enc.html) | [**▶ Launch Live 3D Demo (Drag & Zoom)**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html) · [View 3D Code](demos/solar-3d-with-enc.html) |
+| Flat top-down 2D CSS circles, fixed camera angle (no 3D tilt or drag-to-orbit), simple flat ring on Saturn, basic scale zoom, no hover telemetry, no asteroid belt, no orbit/label toggles. | **Full 3D perspective Canvas engine:** drag-to-orbit yaw/pitch camera, scroll zoom, 340-star 3D celestial sphere, 200-rock 3D asteroid belt, tilted 3D planetary & moon orbits (including retrograde Triton), back/front occluding Saturn & Uranus rings, Sun-facing directional shading, hover tooltips (AU distance, orbital period, moons), `Space` to pause, orbit/label toggles, and `devicePixelRatio` resize handling. |
+
+---
+
+### 4. General Question Answering — `"is storing JWT in localStorage safe?"`
+
+Even on a fast `mini` or free-tier model, `/enc` eliminates textbook fluff and forces concrete mechanisms, thresholds, and self-verification:
+
+| Without `/enc` (Typical Raw Answer) | With `/enc` (Enhanced Prompt → Resulting Answer) |
+|---|---|
+| *"JSON Web Tokens (JWT) are an open industry standard (RFC 7519) used for securely transmitting information between parties as a JSON object. Storing JWTs in `localStorage` is convenient across page reloads, though it has pros and cons regarding XSS and CSRF. Depending on your specific security requirements, you may want to consider cookies or other approaches..."* <br><br>*(160+ words of Wikipedia definitions and "it depends" hedging—no concrete architecture decision.)* | **Verdict:** Unsafe for any app rendering untrusted user content, third-party analytics/chat scripts, or rich Markdown—**one XSS payload (`localStorage.getItem`) silently exfiltrates every active token.**<br><br>**Architecture rule by stack:**<br>1. **Same-site web app / SSR:** Store session or refresh token in `Set-Cookie: HttpOnly; Secure; SameSite=Lax; Path=/api/auth` (blocks JS read completely) + verify `Origin`/CSRF header on state-changing routes.<br>2. **SPA + separate API domain:** Keep short-lived access JWT (`<= 10 min`) **in JS memory only** (closure/store variable, never `localStorage`), paired with an `HttpOnly` rotating refresh-token cookie.<br>3. **Only acceptable `localStorage` case:** Throwaway local prototypes with zero third-party scripts, strict CSP (`script-src 'self'`), and no sensitive user/billing data. |
+
+---
+
+## How `enhance` Compares
+
+| Feature | `varshith9993/enhance` | `nidhinjs/prompt-master` | `github/awesome-copilot` | `krunalkanojiya22/prompt-enhancer` | `stitch-skills` / `open-design` |
+|---|---|---|---|---|---|
+| **Primary focus** | High-delta, low-token, in-place enhancer + small-model uplift | Multi-tool prompt generator (30+ platforms) | General Copilot chat prompt optimizer | Messy / spoken rough ideas | UI/UX & frontend design prompts |
+| **Past-conversation aware** | **Yes** (reuses full chat history + active files at 0 extra turns) | Limited (asks upfront questions) | Builds from editor context | Draft-focused | Uses `DESIGN.md` context |
+| **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Filler stripping + templates | General clarity cleanup | General structured draft | UI/UX visual vocabulary only |
+| **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Model recency hints | No | No | No |
+| **Host & model auto-detection** | **Antigravity, Qoder, Claude, Codex, Cursor, Gemini, Qwen, Grok, Llama & CLI detector** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
+| **Clarifying questions** | **No** (zero extra turns) | Yes (up to 3 questions) | No | Minimal | No |
+| **Inline `#...#` rules** | **Yes** (literal middle `#`) | No | No | No | No |
+| **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
+| **Both `/enc` & `/enhance` autocomplete** | **Yes** (`skills/enc` + `skills/enhance`) | No | No | No | No |
+
+---
+
+## How `enhance` Lifts Even Small Models to Frontier Quality
+
+Most prompt rewriters turn a 5-word request into 150 words of **statistical defaults** (*"build a modern, clean, responsive UI with robust error handling"*). Because AI models already default to their statistical average, repeating defaults wastes tokens and produces the exact same output.
+
+Smaller, faster, or free-tier models (`mini`, `flash-lite`, `Haiku`, local `8B–14B` Ollama models) also fail for a second reason: they stream tokens immediately without decomposing sub-steps or checking edge cases.
+
+`enhance` fixes both in ~100–200 high-density words:
+
+1. **High-Delta Craft Decisions + Anti-Slop Blocks:** Every line commits to a specific architectural, visual, analytical, or optical choice the raw prompt left open, and explicitly blocks that domain's #1 AI-slop failure mode.
+2. **Plan-and-Solve Ordering:** Complex coding, Q&A, and agentic requests are sequenced into ordered steps so lower-tier models never drop middle constraints.
+3. **Recency-Zone Self-Verification Rubric:** Text, coding, and agentic prompts end with a 2–3 item binary self-check (*"Before finalizing, verify..."*) right where transformer attention is strongest, forcing smaller models to catch missing edge cases before replying.
+4. **Session & IDE Context Harvesting (`0` extra turns):** Reuses your current conversation, active open files, tech stack, and design tokens automatically without interrogating you with clarifying questions.
 
 ---
 
@@ -294,32 +344,29 @@ Parsing rules:
 
 ### 1. UI / Frontend — Login Page (Tailored per Model)
 
-Raw input (in a chat building *Vektor*, an edge deployment tool):
+Raw input:
 ```text
 build a login page /enc
 ```
 
-**Antigravity / Codex / Cursor** (spec-driven + craft tokens + end rubric):
+**Antigravity / Qoder / Codex / Cursor** (spec-driven + craft tokens + end rubric):
 ```markdown
-Goal: Build a two-column desktop/mobile sign-in screen for Vektor (edge deployment platform) in React + Tailwind.
-- Layout & grid: strict 4px spacing multiples; 560px left auth column + right product preview stage separated by a `white/8%` hairline border.
-- Palette & type: warm graphite ramp (`#0b0c0e` bg, `#101216` stage, `#15181e` controls), off-white `#f4f4f5` primary CTA with `#0b0c0e` text (`>14:1` contrast), sentence-case labels, 400/500 weights only, `tabular-nums` monospace on all telemetry figures.
-- Auth controls: `16px` `1.5`-stroke GitHub & Passkey SSO buttons, Work email input with live SAML domain detection hint, Password input with show/hide eye toggle and Reset link, 30-day session checkbox, keyboard focus rings, inline validation, and loading submit lock.
-- Focal right-stage moment: quiet chrome framing one live canary rollout telemetry card (`p99 latency`, `5xx rate`, `req/s`, latency curve, healthy region rows).
-- Anti-slop blocks: zero purple/pink hue gradients, glowing blobs, gradient headings, `ALL CAPS` tracked labels, emoji badges (`Welcome 👋`), or `Acme` copy.
-Self-check before finalizing: verify 4px spacing consistency, accessible label/focus wiring, and zero prohibited gradient/emoji tells.
+Goal: Build a responsive two-column sign-in page with a branded hero panel on the left and a clean authentication form on the right.
+- Layout & type: clean split card on a soft neutral backdrop, responsive single-column collapse below 850px, deliberate typography hierarchy, accessible labels, and visible keyboard focus states.
+- Auth controls: email input (`autocomplete="email"`), password input (`minlength="8"`) with `SHOW/HIDE` toggle, Remember me checkbox, Forgot password link, Google OAuth button, and Terms/Privacy footer.
+- Interactive states: client-side validity checks, submit loading lock (`"Please wait..."`) preventing duplicate clicks, and accessible `role="status"` inline error/success feedback (never `alert()`).
+Self-check before finalizing: verify password visibility toggle, disabled submit state, and mobile viewport layout.
 ```
 
 **Claude** (semantic XML + *why* behind constraints):
 ```xml
-<goal>Build a responsive two-column sign-in page for Vektor (edge release platform) in React + Tailwind.</goal>
+<goal>Build a responsive two-column sign-in page with a branded hero panel and clean email/password form.</goal>
 <requirements>
-- Left auth column on a strict 4px grid: GitHub & Passkey SSO buttons (`16px` `1.5`-stroke line icons), work email field with SAML domain detection state, password field with show/hide toggle and reset link, 30-day session checkbox, and high-contrast `#f4f4f5` primary CTA (`>14:1` contrast).
-- Right stage: quiet `#101216` chrome framing one rich live canary-rollout card (`p99 latency`, `5xx rate`, `req/s` in `tabular-nums`, SVG latency comparison curve) so product credibility carries the visual weight instead of decorative background effects.
-- States & a11y: inline validation preserving typed input, submit loading lock, visible keyboard focus rings, ARIA labels.
+- Left hero panel with clear typography hierarchy and subtle visual anchor; right form panel with Email, Password (`SHOW/HIDE` toggle, `minlength="8"`), Remember me, Forgot password, primary Sign In button, and Google OAuth option.
+- Interactive states: prevent duplicate submits with a disabled loading label, render accessible `role="status"` inline feedback instead of `alert()`, and collapse cleanly on mobile (`< 850px`).
 </requirements>
-<constraints>Sentence case only (400/500 weights). Block purple/pink gradients, glowing blobs, gradient headings, ALL CAPS labels, emoji badges, and Lorem ipsum.</constraints>
-<self_check>Confirm all inputs have labels/focus states, numbers use tabular-nums, and zero AI-slop tells remain.</self_check>
+<constraints>Accessible labels, clear keyboard focus rings, zero unstyled browser popups.</constraints>
+<self_check>Confirm password toggle, loading lock, ARIA status region, and mobile breakpoint work cleanly.</self_check>
 ```
 
 ### 2. Image Generation — Headphones (Produces Proof #2 Above)
@@ -423,32 +470,19 @@ Instrumental lofi hip-hop beat for deep late-night focus, 76 BPM with a relaxed 
 
 | Optimization | How It Saves Tokens While Maximizing Quality |
 |---|---|
-| **Zero external file reads** | The entire runtime engine lives inside [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) (~1,200 words). Running `/enc` never triggers extra file-read tool calls that re-send your whole chat history. |
+| **Zero external file reads** | Both [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) and [`skills/enc/SKILL.md`](skills/enc/SKILL.md) (~1,000 words) are 100% self-contained. Running `/enc` or `/enhance` never triggers extra file-read tool calls that re-send your whole chat history. |
 | **Zero clarifying-question loops** | Harvests active chat/IDE context directly instead of burning 1–3 multi-thousand-token Q&A turns before showing the prompt. |
 | **100% high-delta words** | Strips polite fluff (*"please"*, *"act as an expert"*) and average filler (*"modern"*, *"robust"*, *"seamless"*); every word locks a concrete decision or blocks an AI-slop default. |
-| **Right-sized word caps** | **45–90 words** (quick Q&A/fix), **80–155 words** (deep Q&A or Image/Video/Audio), **115–220 words** (coding/UI/agentic), **180–280 words max** (full app). |
+| **Right-sized word caps** | **45–85 words** (quick Q&A/fix), **80–150 words** (deep Q&A or Image/Video/Audio), **110–210 words** (coding/UI/agentic), **180–260 words max** (full app). |
 | **Eliminates rework loops** | Spending ~120–190 high-craft tokens once prevents 3–5 multi-thousand-token *"fix the broken design / missing edge case"* turns. |
-
----
-
-## How `enhance` Compares
-
-| Feature | `varshith9993/enhance` | `nidhinjs/prompt-master` | `github/awesome-copilot` | `krunalkanojiya22/prompt-enhancer` | `stitch-skills` / `open-design` |
-|---|---|---|---|---|---|
-| **Primary focus** | High-delta, low-token, in-place enhancer + small-model uplift | Multi-tool prompt generator (30+ platforms) | General Copilot chat prompt optimizer | Messy / spoken rough ideas | UI/UX & frontend design prompts |
-| **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Filler stripping + templates | General clarity cleanup | General structured draft | UI/UX visual vocabulary only |
-| **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Model recency hints | No | No | No |
-| **Host & model auto-detection** | **Antigravity, Claude, Codex, Cursor, Gemini, DeepSeek, Qwen, Grok, Llama & CLI detector** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
-| **Clarifying questions** | **No** (zero extra turns) | Yes (up to 3 questions) | No | Minimal | No |
-| **Inline `#...#` rules** | **Yes** (literal middle `#`) | No | No | No | No |
-| **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
-| **Both `/enc` & `/enhance` autocomplete** | **Yes** (`skills/enc` + `skills/enhance`) | No | No | No | No |
 
 ---
 
 ## Supported Models & Host Detection
 
-- **Zero-token inline self-detection** inside chat and IDE sessions across **Antigravity**, **Claude** (Claude Code & Claude.ai Free/Pro), **Codex / ChatGPT / GPT**, **Cursor**, **OpenCode**, **Replit Agent**, **GitHub Copilot**, **Windsurf**, **Gemini** (App / CLI / API), **Grok (xAI)**, **DeepSeek (V3 & R1)**, **Qwen / Alibaba Coder**, **Meta AI / Llama / Muse / Local Ollama**, plus `Universal` fallback.
+- **Two-axis zero-token detection (Host Harness + Underlying Model Family):**
+  1. **Host Harness Cues:** Detects **Antigravity** (parallel file batching, surgical diff, verification checks), **Qoder**, **Cursor**, **Claude Code**, **Codex**, **OpenCode**, **Replit Agent**, **GitHub Copilot**, and **Windsurf** (repo-scoped file paths, convention matching, build/test checks) directly from tool signatures at `0` tool calls.
+  2. **Underlying Model Format:** Pairs the host rules with the active model family's strongest structure—**Claude** (semantic XML + *why*), **GPT / Codex / ChatGPT** (`# Objective` → `# Specification` → `# Verification Rubric`), **Gemini** (goal-first + recency rubric), **Grok (xAI)** (blunt high-density spec), **Qwen / Alibaba Coder** (ordered step plan + explicit file/I/O layout), **Meta AI / Llama / Muse / Local Ollama** (flat Plan-and-Solve + Yes/No rubric), or `Universal` fallback. (You can also force a target anytime via `#for Claude#`, `#for Veo 3#`, etc.)
 - **Optional CLI / SDK detector:** run `node scripts/detect-env.mjs` (or `node scripts/detect-env.mjs --json`) in terminal wrappers or automation pipelines to detect the active host or API provider with zero external packages.
 - Extended reference: [profiles/model-profiles.md](profiles/model-profiles.md).
 
@@ -479,26 +513,26 @@ Instrumental lofi hip-hop beat for deep late-night focus, 76 BPM with a relaxed 
 enhance/
 ├── skills/
 │   ├── enhance/
-│   │   └── SKILL.md            # Self-contained /enhance runtime engine
+│   │   └── SKILL.md              # Self-contained /enhance runtime engine (0 extra reads)
 │   └── enc/
-│       └── SKILL.md            # Short /enc alias pointing to enhance/SKILL.md
+│       └── SKILL.md              # Self-contained /enc runtime engine (0 extra reads)
 ├── scripts/
-│   └── detect-env.mjs          # Optional zero-dependency CLI/SDK host detector
+│   └── detect-env.mjs            # Optional zero-dependency CLI/SDK host detector
 ├── profiles/
-│   └── model-profiles.md       # Extended model & high-craft domain reference (docs only)
+│   └── model-profiles.md         # Extended model & high-craft domain reference (docs only)
 ├── demos/
-│   ├── login-without-enc.html  # Live demo: raw HTML login page
-│   ├── login-with-enc.html     # Live demo: /enc Lumio login page
+│   ├── login-without-enc.html    # Live demo: raw HTML login page
+│   ├── login-with-enc.html       # Live demo: /enc Lumio login page
 │   ├── solar-2d-without-enc.html # Live demo: 2D CSS solar system
-│   └── solar-3d-with-enc.html  # Live demo: /enc 3D Canvas solar system
+│   └── solar-3d-with-enc.html    # Live demo: /enc 3D Canvas solar system
 ├── assets/
-│   ├── login-before.png        # Live proof: raw login page UI
-│   ├── login-after.png         # Live proof: /enc Lumio login page UI
-│   ├── headphones-before.jpg   # Live proof: raw headphones image
-│   ├── headphones-after.jpg    # Live proof: /enc headphones image
-│   ├── video-before.gif        # Live proof: 2D solar system without /enc
-│   ├── video-after.gif         # Live proof: 3D solar system with /enc
-│   └── README.md               # Asset details
+│   ├── login-before.png          # Live proof: raw login page UI
+│   ├── login-after.png           # Live proof: /enc Lumio login page UI
+│   ├── headphones-before.jpg     # Live proof: raw headphones image
+│   ├── headphones-after.jpg      # Live proof: /enc headphones image
+│   ├── video-before.gif          # Live proof: 2D solar system without /enc
+│   ├── video-after.gif           # Live proof: 3D solar system with /enc
+│   └── README.md                 # Asset details
 ├── README.md
 ├── .gitignore
 └── LICENSE

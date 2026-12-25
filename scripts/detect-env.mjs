@@ -19,7 +19,7 @@ function detectHost() {
   if (env.ANTHROPIC_API_KEY) return "Claude";
   if (env.GEMINI_API_KEY || env.GOOGLE_GENAI_USE_VERTEXAI) return "Gemini";
   if (env.XAI_API_KEY) return "Grok (xAI)";
-  if (env.DEEPSEEK_API_KEY) return "DeepSeek";
+  if (env.QODER_CLI || env.QODER_SESSION || env.QODER_HOME) return "Qoder";
   if (env.DASHSCOPE_API_KEY) return "Qwen / Alibaba Coder";
   if (env.OPENAI_API_KEY) return "Codex / GPT";
   if (env.OLLAMA_HOST) return "Local Ollama";
@@ -30,6 +30,7 @@ function detectHost() {
     [".cursor/skills", "Cursor"],
     [".codex/skills", "Codex"],
     [".config/opencode/skills", "OpenCode"],
+    [".qoder/skills", "Qoder"],
   ];
   const installed = probes
     .filter(([rel]) => existsSync(join(home, rel)))

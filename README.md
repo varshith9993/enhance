@@ -268,17 +268,17 @@ Even on a fast `mini` or free-tier model, `/enc` eliminates textbook fluff and f
 
 ## How `enhance` Compares
 
-| Feature | `varshith9993/enhance` | `nidhinjs/prompt-master` | `github/awesome-copilot` | `krunalkanojiya22/prompt-enhancer` | `stitch-skills` / `open-design` |
-|---|---|---|---|---|---|
-| **Primary focus** | High-delta, low-token, in-place enhancer + small-model uplift | Multi-tool prompt generator (30+ platforms) | General Copilot chat prompt optimizer | Messy / spoken rough ideas | UI/UX & frontend design prompts |
-| **Past-conversation aware** | **Yes** (reuses full chat history + active files at 0 extra turns) | Limited (asks upfront questions) | Builds from editor context | Draft-focused | Uses `DESIGN.md` context |
-| **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Filler stripping + templates | General clarity cleanup | General structured draft | UI/UX visual vocabulary only |
-| **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Model recency hints | No | No | No |
-| **Host & model auto-detection** | **Antigravity, Qoder, Muse Code, Claude, Codex, Cursor, OpenCode / Big Pickle, Gemini, Perplexity, Grok, Qwen, Nemotron, Mistral, Kimi, Llama** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
-| **Clarifying questions** | **No** (zero extra turns) | Yes (up to 3 questions) | No | Minimal | No |
-| **Inline `#...#` rules** | **Yes** (literal middle `#`) | No | No | No | No |
-| **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
-| **Both `/enc` & `/enhance` autocomplete** | **Yes** (`skills/enc` + `skills/enhance`) | No | No | No | No |
+| Feature | `varshith9993/enhance` | Other Prompt Enhancers |
+|---|---|---|
+| **Primary focus** | High-delta, low-token, in-place enhancer + small-model uplift | Single-focus rewriters, draft generators, or UI-only prompt tools |
+| **Past-conversation aware** | **Yes** (reuses full chat history + active files at 0 extra turns) | Usually stateless, draft-only, or limited to pasted context |
+| **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Generic clarity cleanup, templates, or UI-only vocabulary |
+| **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Rarely included |
+| **Host & model auto-detection** | **Auto-detects Antigravity, Qoder, Muse Code, Claude, Codex, Cursor, OpenCode / Big Pickle, Gemini, Perplexity, Grok, Qwen, Nemotron, Mistral, Kimi, Llama** | Mostly model-agnostic or relies on external reference files |
+| **Extra token / turn cost** | **0 extra file reads, 0 clarifying questions** | Often reads extra files or asks 1–3+ clarifying questions |
+| **Inline `#...#` rules** | **Yes** (literal middle `#`) | No |
+| **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | Outputs a static draft or copy-paste block |
+| **Both `/enc` & `/enhance` autocomplete** | **Yes** (`skills/enc` + `skills/enhance`) | Single trigger only |
 
 ---
 

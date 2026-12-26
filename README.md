@@ -230,7 +230,7 @@ add a dark mode toggle to the navbar /enc
 | Without `/enc` (Raw Prompt) | With `/enc` (Enhanced Prompt → Lumio Login) |
 |---|---|
 | ![Login page without /enc](assets/login-before.png) | ![Login page with /enc](assets/login-after.png) |
-| [**▶ Open Live Raw Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-without-enc.html) · [View HTML](demos/login-without-enc.html) | [**▶ Open Live Lumio `/enc` Login**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/login-with-enc.html) · [View HTML](demos/login-with-enc.html) |
+| [**▶ Open Live Raw Login**](https://varshith9993.github.io/enhance/demos/login-without-enc.html) · [View HTML](demos/login-without-enc.html) | [**▶ Open Live Lumio `/enc` Login**](https://varshith9993.github.io/enhance/demos/login-with-enc.html) · [View HTML](demos/login-with-enc.html) |
 | Plain 350px white box on a basic gradient, Arial font, two bare inputs, `alert("Login button clicked!")`, no password toggle, no Remember me, no Forgot password, no OAuth, no loading or inline feedback, not responsive. | Full split-screen **Lumio** layout (`DM Sans` + `Manrope`), branded hero panel with animated orbit, `SHOW/HIDE` password toggle, `minlength="8"` validation, Remember me + Forgot password, disabled loading state (`"Please wait..."`), accessible `role="status"` inline feedback, Google OAuth button, and mobile breakpoints. |
 
 ---
@@ -251,7 +251,7 @@ add a dark mode toggle to the navbar /enc
 | Without `/enc` (Flat 2D CSS Orbits) | With `/enc` (Interactive 3D Canvas Simulation) |
 |---|---|
 | ![2D Solar System without /enc](assets/video-before.gif) | ![3D Solar System with /enc](assets/video-after.gif) |
-| [**▶ Launch Live 2D Demo**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) · [View 2D Code](demos/solar-2d-without-enc.html) | [**▶ Launch Live 3D Demo (Drag & Zoom)**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html) · [View 3D Code](demos/solar-3d-with-enc.html) |
+| [**▶ Launch Live 2D Demo**](https://varshith9993.github.io/enhance/demos/solar-2d-without-enc.html) · [View 2D Code](demos/solar-2d-without-enc.html) | [**▶ Launch Live 3D Demo (Drag & Zoom)**](https://varshith9993.github.io/enhance/demos/solar-3d-with-enc.html) · [View 3D Code](demos/solar-3d-with-enc.html) |
 | Flat top-down 2D CSS circles, fixed camera angle (no 3D tilt or drag-to-orbit), simple flat ring on Saturn, basic scale zoom, no hover telemetry, no asteroid belt, no orbit/label toggles. | **Full 3D perspective Canvas engine:** drag-to-orbit yaw/pitch camera, scroll zoom, 340-star 3D celestial sphere, 200-rock 3D asteroid belt, tilted 3D planetary & moon orbits (including retrograde Triton), back/front occluding Saturn & Uranus rings, Sun-facing directional shading, hover tooltips (AU distance, orbital period, moons), `Space` to pause, orbit/label toggles, and `devicePixelRatio` resize handling. |
 
 ---
@@ -401,7 +401,7 @@ Requirements:
 - Edge cases: responsive resize with devicePixelRatio, requestAnimationFrame with clamped delta time, non-linear spacing/sizing so inner orbits stay readable.
 ```
 
-*(Try both live: [**2D Without `/enc`**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-2d-without-enc.html) vs. [**3D With `/enc`**](https://htmlpreview.github.io/?https://github.com/varshith9993/enhance/blob/main/demos/solar-3d-with-enc.html). For AI video generators like Veo 3, Sora, Runway, and Kling, `/enc` switches automatically to pure director prose: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s → 2–5s → 5–8s]` + `[Setting & Light Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Dialogue]`.)*
+*(Try both live: [**2D Without `/enc`**](https://varshith9993.github.io/enhance/demos/solar-2d-without-enc.html) vs. [**3D With `/enc`**](https://varshith9993.github.io/enhance/demos/solar-3d-with-enc.html). For AI video generators like Veo 3, Sora, Runway, and Kling, `/enc` switches automatically to pure director prose: `[Framing & ONE Continuous Physical Camera Rig Move]` + `[3 Time-Coded Beats: 0–2s → 2–5s → 5–8s]` + `[Setting & Light Color Temp]` + `[Audio: Diegetic SFX, Ambience & Quoted Dialogue]`.)*
 
 ### 4. General Q&A — Security Decision (Produces Proof #4 Above)
 

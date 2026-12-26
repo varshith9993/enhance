@@ -15,7 +15,7 @@
 
 ## 2. Host & Model Packaging Table
 
-Inside chat and IDE sessions, the AI detects its own identity and tool signatures directly from system context at **0 tool calls / 0 extra tokens**. For CLI or SDK scripts, [`scripts/detect-env.mjs`](../scripts/detect-env.mjs) provides optional zero-dependency environment detection.
+Inside chat and IDE sessions, the AI detects its own identity and tool signatures directly from system context at **0 tool calls / 0 extra tokens**.
 
 | Host / Model | Packaging Archetype | Specific Tuning Rules |
 |---|---|---|
@@ -23,13 +23,16 @@ Inside chat and IDE sessions, the AI detects its own identity and tool signature
 | **Claude** *(Claude Code & Claude.ai Free/Pro)* | Structured XML | Semantic XML tags (`<goal>`, `<context>`, `<requirements>`, `<constraints>`, `<self_check>`) + brief *why* on non-obvious rules for literal Claude 4 compliance. |
 | **Codex / ChatGPT / GPT** | Spec-Driven | `# Objective` → `# Specification` (exact I/O, edge cases, boundaries) → `# Verification Rubric` (persist until all checks pass). |
 | **Cursor / Copilot / Windsurf** | Repo-Scoped Spec | Name target files/layers, match repo conventions, keep diff minimal, end with verification check. |
-| **OpenCode** | Repo-Scoped Spec | Specify exact terminal/test commands and required pass/fail output. |
+| **Muse Code** | Repo-Scoped Spec | Target files/layers, convention match, minimal diff, build/test command + end rubric. |
+| **OpenCode / Big Pickle** | Repo-Scoped Spec | Specify exact terminal/test commands and required pass/fail output. |
 | **Replit Agent** | Repo-Scoped Spec | Scope edits cleanly to app modules and state live preview/run checks. |
 | **Gemini** *(App / CLI / API)* | Direct Goal-First | Front-load objective, grouped domain bullets, explicit edge cases and output schema, recency-zone rubric, zero preamble. |
+| **Perplexity** | Goal-First & Search | Source-grounded thesis, explicit evidence/citation requirements, tight comparison structure, zero preamble. |
 | **Grok (xAI)** | Direct Goal-First | Blunt, high-density concrete spec with hard numbers, constraints, and pass/fail checks. |
 | **Qoder** | Repo-Scoped Spec | Target files/layers, explicit change boundaries, minimal diff, and concrete verification commands. |
 | **Qwen / Alibaba Coder** | Direct Goal-First | Numbered implementation plan, explicit file/module layout, I/O contracts, and end rubric. |
-| **Meta / Llama / Muse / Ollama** | Plan-and-Solve Flat | Flat numbered Plan-and-Solve steps, short positive rules, zero deep nesting, and a 3-item Yes/No self-verification check. |
+| **Kimi** | Direct Goal-First | Goal-first thesis, dense grouped specs/numbers, explicit output schema, recency self-check. |
+| **Meta / Llama / Muse / NVIDIA Nemotron / Mistral / Ollama** | Plan-and-Solve Flat | Flat numbered Plan-and-Solve steps, short positive rules, zero deep nesting, and a 3-item Yes/No self-verification check. |
 | **Universal** *(Fallback)* | Direct Goal-First | Clear objective, ordered high-delta requirements, anti-slop blocks, and end self-verification rubric. |
 
 ---
@@ -54,7 +57,7 @@ Inside chat and IDE sessions, the AI detects its own identity and tool signature
 - **Zero clarifying-question turns** before showing the 4-option confirmation gate.
 - **Strip zero-information tokens:** `"Please"`, `"Could you kindly"`, `"Act as a world-class expert"`, `"modern"`, `"robust"`, `"comprehensive"`, `"seamless"`, `"production-ready"`.
 - **Right-sized word budgets** (unless overridden by `#...#`):
-  - Quick Q&A / small fix: `45–85 words`
-  - Deep Q&A / strategy / media (Image, Video, Audio): `80–150 words`
-  - Coding feature / UI / agentic workflow: `110–210 words`
-  - Full app / system architecture: `180–260 words max`
+  - Quick Q&A / small fix: `40–80 words`
+  - Deep Q&A / strategy / media (Image, Video, Audio): `75–140 words`
+  - Coding feature / UI / agentic workflow: `100–195 words`
+  - Full app / system architecture: `160–240 words max`

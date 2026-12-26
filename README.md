@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Type: Zero-Code Skill](https://img.shields.io/badge/Type-Zero--Code%20Skill-green.svg)](skills/enhance/SKILL.md)
-[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Qoder%20%7C%20Claude%20%7C%20Codex%20%7C%20Cursor%20%7C%20Gemini%20%7C%20More-orange.svg)](#supported-models--host-detection)
+[![Models: Multi-AI](https://img.shields.io/badge/Models-Antigravity%20%7C%20Qoder%20%7C%20Claude%20%7C%20ChatGPT%20%7C%20Gemini%20%7C%20Perplexity%20%7C%20Grok%20%7C%20Qwen%20%7C%20Muse%20%7C%20More-orange.svg)](#supported-models--host-detection)
 [![Token Overhead: Ultra-Low](https://img.shields.io/badge/Token%20Overhead-Ultra--Low-purple.svg)](#token-optimization)
 
 A high-craft, zero-code AI skill that upgrades rough prompts right inside your active chat using **your past conversation context**, lifting even free, `mini`, or local `8B` models to frontier-grade output.
@@ -34,14 +34,14 @@ Works across **UI & frontend**, **backend & algorithms**, **general Q&A & strate
 
 ### Option 1: Zero-Command Install — Just Ask Your AI (Mobile & Desktop)
 
-The fastest way—works right inside **Antigravity**, **Qoder**, **Grok (Mobile & Web)**, **ChatGPT (Mobile & Web)**, **Claude Code**, **Cursor**, **Codex**, and **OpenCode**. Copy and paste this single prompt into your AI chat:
+The fastest way—works right inside **Antigravity**, **Qoder**, **Muse Code**, **Grok (Mobile & Web)**, **ChatGPT (Mobile & Web)**, **Perplexity**, **Claude Code**, **Cursor**, **Codex**, and **OpenCode**. Copy and paste this single prompt into your AI chat:
 
 ```text
 Download and install the varshith9993/enhance GitHub skill (both skills/enhance and skills/enc) so I can use /enc and /enhance in my prompts.
 ```
 
 What happens automatically:
-- **Antigravity / Qoder / Claude Code / Cursor / Codex / OpenCode:** clones `varshith9993/enhance` and installs both `enhance` and `enc` into your global skills folder. **Close and reopen the app** so both appear in the `/` menu.
+- **Antigravity / Qoder / Muse Code / Claude Code / Cursor / Codex / OpenCode:** clones `varshith9993/enhance` and installs both `enhance` and `enc` into your global skills folder. **Close and reopen the app** so both appear in the `/` menu.
 - **Grok (Mobile & Web):** installs both `enhance` and `enc` directly into its persistent `~/.grok/skills/` directory.
 - **ChatGPT (Mobile & Web) / Gemini Web / Claude.ai:** fetches `skills/enhance/SKILL.md` live from GitHub and activates `/enc` and `/enhance` in your chat. *(To keep it permanent across every new chat, paste `skills/enhance/SKILL.md` into Custom Instructions / Personal Preferences / Gems below.)*
 
@@ -166,7 +166,8 @@ Load [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) once on any web platfo
 | **ChatGPT** | Paste `skills/enhance/SKILL.md` into **Settings → Personalization → Custom Instructions** (or a Project / Custom GPT). |
 | **Gemini Web** | Paste `skills/enhance/SKILL.md` into a **Gem** (or **Saved Info**). |
 | **Grok (xAI — Mobile & Web)** | Send the zero-command install prompt above (`Download and install the varshith9993/enhance GitHub skill...`)—Grok installs both `enhance` and `enc` into `~/.grok/skills/` persistently. Or paste `skills/enhance/SKILL.md` into Custom Instructions. |
-| **Meta AI / Muse** | Paste `skills/enhance/SKILL.md` at the start of a chat or saved instructions slot. |
+| **Perplexity** | Create a **Space** and paste `skills/enhance/SKILL.md` into its **Custom Instructions**, or send the zero-command install prompt inside a thread. |
+| **Meta AI / Muse / Muse Code** | Paste `skills/enhance/SKILL.md` at the start of a chat or saved instructions slot (in Muse Code, place in your project/global skills folder). |
 | **Qwen Chat / Alibaba Coder** | Paste `skills/enhance/SKILL.md` into **Custom Roles** / system instructions. |
 | **Replit Agent** | Paste `skills/enhance/SKILL.md` into **Workspace Settings → Agent Customization → Custom Instructions** (or `replit.md`). |
 
@@ -188,8 +189,8 @@ ollama create my-enhancer -f ./Modelfile
 ollama run my-enhancer
 ```
 
-**Any SDK / API (OpenAI, Anthropic, Gemini, Qoder, Qwen, Grok, Meta/Llama):**
-Pass `skills/enhance/SKILL.md` in the `system` message, and optionally use `node scripts/detect-env.mjs --json` to detect the active local host environment:
+**Any SDK / API (OpenAI, Anthropic, Gemini, Qoder, Perplexity, Qwen, Grok, Muse / Meta / Llama, NVIDIA Nemotron, Mistral, Kimi):**
+Pass `skills/enhance/SKILL.md` in the `system` message:
 ```json
 [
   { "role": "system", "content": "<contents of skills/enhance/SKILL.md>" },
@@ -273,7 +274,7 @@ Even on a fast `mini` or free-tier model, `/enc` eliminates textbook fluff and f
 | **Past-conversation aware** | **Yes** (reuses full chat history + active files at 0 extra turns) | Limited (asks upfront questions) | Builds from editor context | Draft-focused | Uses `DESIGN.md` context |
 | **Anti-slop craft rules** | **Built-in across all 7 playbooks** | Filler stripping + templates | General clarity cleanup | General structured draft | UI/UX visual vocabulary only |
 | **Small / free-tier model uplift** | **Plan-and-Solve + end self-check rubric** | Model recency hints | No | No | No |
-| **Host & model auto-detection** | **Antigravity, Qoder, Claude, Codex, Cursor, Gemini, Qwen, Grok, Llama & CLI detector** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
+| **Host & model auto-detection** | **Antigravity, Qoder, Muse Code, Claude, Codex, Cursor, OpenCode / Big Pickle, Gemini, Perplexity, Grok, Qwen, Nemotron, Mistral, Kimi, Llama** | Routes via external reference files | Mostly model-agnostic | General draft | Design-system / Stitch focused |
 | **Clarifying questions** | **No** (zero extra turns) | Yes (up to 3 questions) | No | Minimal | No |
 | **Inline `#...#` rules** | **Yes** (literal middle `#`) | No | No | No | No |
 | **4-option in-place gate** | **Yes** (Allow / Original / Retry angle / Edit) | No (outputs draft) | No (single copy block) | No (outputs draft) | No (outputs spec) |
@@ -470,20 +471,19 @@ Instrumental lofi hip-hop beat for deep late-night focus, 76 BPM with a relaxed 
 
 | Optimization | How It Saves Tokens While Maximizing Quality |
 |---|---|
-| **Zero external file reads** | Both [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) and [`skills/enc/SKILL.md`](skills/enc/SKILL.md) (~1,000 words) are 100% self-contained. Running `/enc` or `/enhance` never triggers extra file-read tool calls that re-send your whole chat history. |
+| **Zero external file reads** | Both [`skills/enhance/SKILL.md`](skills/enhance/SKILL.md) and [`skills/enc/SKILL.md`](skills/enc/SKILL.md) (~775 words) are 100% self-contained. Running `/enc` or `/enhance` never triggers extra file-read tool calls that re-send your whole chat history. |
 | **Zero clarifying-question loops** | Harvests active chat/IDE context directly instead of burning 1–3 multi-thousand-token Q&A turns before showing the prompt. |
 | **100% high-delta words** | Strips polite fluff (*"please"*, *"act as an expert"*) and average filler (*"modern"*, *"robust"*, *"seamless"*); every word locks a concrete decision or blocks an AI-slop default. |
-| **Right-sized word caps** | **45–85 words** (quick Q&A/fix), **80–150 words** (deep Q&A or Image/Video/Audio), **110–210 words** (coding/UI/agentic), **180–260 words max** (full app). |
-| **Eliminates rework loops** | Spending ~120–190 high-craft tokens once prevents 3–5 multi-thousand-token *"fix the broken design / missing edge case"* turns. |
+| **Right-sized word caps** | **40–80 words** (quick Q&A/fix), **75–140 words** (deep Q&A or Image/Video/Audio), **100–195 words** (coding/UI/agentic), **160–240 words max** (full app). |
+| **Eliminates rework loops** | Spending ~100–160 high-craft tokens once prevents 3–5 multi-thousand-token *"fix the broken design / missing edge case"* turns. |
 
 ---
 
 ## Supported Models & Host Detection
 
 - **Two-axis zero-token detection (Host Harness + Underlying Model Family):**
-  1. **Host Harness Cues:** Detects **Antigravity** (parallel file batching, surgical diff, verification checks), **Qoder**, **Cursor**, **Claude Code**, **Codex**, **OpenCode**, **Replit Agent**, **GitHub Copilot**, and **Windsurf** (repo-scoped file paths, convention matching, build/test checks) directly from tool signatures at `0` tool calls.
-  2. **Underlying Model Format:** Pairs the host rules with the active model family's strongest structure—**Claude** (semantic XML + *why*), **GPT / Codex / ChatGPT** (`# Objective` → `# Specification` → `# Verification Rubric`), **Gemini** (goal-first + recency rubric), **Grok (xAI)** (blunt high-density spec), **Qwen / Alibaba Coder** (ordered step plan + explicit file/I/O layout), **Meta AI / Llama / Muse / Local Ollama** (flat Plan-and-Solve + Yes/No rubric), or `Universal` fallback. (You can also force a target anytime via `#for Claude#`, `#for Veo 3#`, etc.)
-- **Optional CLI / SDK detector:** run `node scripts/detect-env.mjs` (or `node scripts/detect-env.mjs --json`) in terminal wrappers or automation pipelines to detect the active host or API provider with zero external packages.
+  1. **Host Harness Cues:** Detects **Antigravity**, **Qoder**, **Muse Code**, **Cursor**, **Claude Code**, **Codex**, **OpenCode / Big Pickle**, **Replit Agent**, **GitHub Copilot**, and **Windsurf** directly from tool signatures at `0` tool calls.
+  2. **Underlying Model Format:** Shapes the prompt for the active model family—**Claude** (semantic XML + *why*), **GPT / Codex / ChatGPT** (`# Objective` → `# Specification` → `# Verification Rubric`), **Gemini** (goal-first + recency rubric), **Perplexity** (source-grounded synthesis & citations), **Grok (xAI)** (blunt high-density spec), **Qwen / Alibaba Coder** (ordered step plan + explicit file/I/O layout), **Kimi** (goal-first + dense schema), **Meta AI / Llama / Muse / NVIDIA Nemotron / Mistral / Local Ollama** (flat Plan-and-Solve + 3-item Yes/No rubric), or `Universal` fallback. (You can also force a target anytime via `#for Claude#`, `#for Perplexity#`, `#for Veo 3#`, etc.)
 - Extended reference: [profiles/model-profiles.md](profiles/model-profiles.md).
 
 ---
@@ -516,8 +516,6 @@ enhance/
 │   │   └── SKILL.md              # Self-contained /enhance runtime engine (0 extra reads)
 │   └── enc/
 │       └── SKILL.md              # Self-contained /enc runtime engine (0 extra reads)
-├── scripts/
-│   └── detect-env.mjs            # Optional zero-dependency CLI/SDK host detector
 ├── profiles/
 │   └── model-profiles.md         # Extended model & high-craft domain reference (docs only)
 ├── demos/
